@@ -1,0 +1,540 @@
+{
+	"MENU": "收件箱",
+	"TITLE": "收件箱",
+	"UNAVAILABLE": "此安装未启用收件箱。",
+	"ERROR": "收件箱加载失败。",
+	"ITEM_LINK_ERROR": "无法打开该链接项目。请刷新页面后重试。",
+	"ACTION_FAILED": "操作未成功。请重试。",
+	"RETRY": "重试",
+	"SUBTITLE": "发给你个人的消息、决策和通知。",
+	"UNREAD_SUMMARY": "{{ count }} 条未读",
+	"EMPTY": "这里空空如也。",
+	"EMPTY_HINT": "你已全部处理完毕。发给你的新项目会显示在这里。",
+	"EMPTY_TAB": {
+		"all": { "TITLE": "你的收件箱为空", "HINT": "你已全部处理完毕。发给你的新项目会显示在这里。" },
+		"decisions": { "TITLE": "没有待处理的决策", "HINT": "需要你答复的问题、审批和升级会显示在这里。" },
+		"email": { "TITLE": "没有邮件", "HINT": "来自你邮箱的邮件会显示在这里。" },
+		"snoozed": { "TITLE": "没有已暂缓的项目", "HINT": "暂缓某个项目可将其隐藏至稍后；时间一到它会重新出现。" },
+		"done": { "TITLE": "还没有已完成的项目", "HINT": "你标记为已完成的项目会移到这里。" },
+		"archived": { "TITLE": "没有已归档的项目", "HINT": "你归档的项目会移到这里。" }
+	},
+	"EMPTY_FILTERED": {
+		"TITLE": "没有符合这些筛选条件的项目",
+		"HINT": "请尝试其他搜索词，或清除筛选条件。"
+	},
+	"WELCOME": {
+		"HEAD": {
+			"all": {
+				"TITLE": "发给你个人的所有内容",
+				"TEXT": "尚未暂缓、完成或归档的决策、邮件和通知。选择一项即可阅读、答复或处理它。"
+			},
+			"decisions": {
+				"TITLE": "发给你个人的决策",
+				"TEXT": "问题、审批和升级。选择一项即可答复；你的答复会返回其提出之处。"
+			},
+			"email": {
+				"TITLE": "来自你邮箱的邮件",
+				"TEXT": "选择一条消息即可阅读。"
+			},
+			"snoozed": {
+				"TITLE": "已暂缓至稍后",
+				"TEXT": "每项会在时间一到时回到你的收件箱。选择一项即可查看，或立即唤醒它。"
+			},
+			"done": {
+				"TITLE": "你标记为已完成的项目",
+				"TEXT": "选择一项即可查看，或将其标记为未完成以回到收件箱。"
+			},
+			"archived": {
+				"TITLE": "你归档的项目",
+				"TEXT": "选择一项即可查看，或取消归档以回到收件箱。"
+			}
+		},
+		"DECISIONS_TEXT": "就在这里答复问题、批准请求并处理升级；你的答复会返回其提出之处。",
+		"OPEN_DECISIONS": "待处理的决策",
+		"KINDS": "决策可以是",
+		"EMAIL_TEXT": "来自你邮箱的消息，与其他所有内容并列显示。打开一条即将其标记为已读。",
+		"EMAIL_LABEL": "你的邮箱",
+		"NOTIFICATIONS_TEXT": "来自 Gauzy 的提及、指派、评论及其他更新。选择一项即可标记为已读，或一次性将所有内容标记为已读。",
+		"NOTIFICATIONS_LABEL": "你的 Gauzy 更新",
+		"LATER_TITLE": "已暂缓、已完成和已归档",
+		"LATER_TEXT": "将项目暂缓至稍后、处理完毕后标记为已完成，或将其归档。它会离开收件箱进入各自的标签页，你可以在那里将其取回，并且每次移动都可以撤销。",
+		"OPEN": "打开",
+		"OPEN_TAB_LABEL": "打开“{{ tab }}”标签页",
+		"YOU": "你"
+	},
+	"BACK": "返回列表",
+	"LOAD_MORE": "加载更多",
+	"NEW_ITEMS": "{{ count }} 条新内容",
+	"SHOW_NEW": "显示",
+	"RESIZE": "拖动以调整列表大小",
+	"GROUP": {
+		"TODAY": "今天",
+		"YESTERDAY": "昨天",
+		"THIS_WEEK": "本周早些时候",
+		"OLDER": "更早"
+	},
+	"DUE_STATE": {
+		"OVERDUE": "已逾期",
+		"TODAY": "今天到期",
+		"UPCOMING": "到期时间 {{ date }}"
+	},
+	"BULK": {
+		"SELECT": "选择",
+		"SELECT_ALL": "全选",
+		"SELECTED": "已选择 {{ count }} 项",
+		"CLEAR": "清除选择",
+		"FAILED": "部分项目无法更改。请重试。"
+	},
+	"UNDO": {
+		"ACTION": "撤销",
+		"ARCHIVED": "已归档 {{ count }} 项",
+		"UNARCHIVED": "{{ count }} 项已移回收件箱",
+		"DONE": "已标记 {{ count }} 项为完成",
+		"NOT_DONE": "{{ count }} 项已移回收件箱",
+		"SNOOZED": "已暂缓 {{ count }} 项",
+		"UNSNOOZED": "已唤醒 {{ count }} 项",
+		"FAILED": "无法撤销此操作。请重试。"
+	},
+	"SHORTCUTS": {
+		"TITLE": "键盘快捷键",
+		"OPEN": "键盘快捷键 (?)",
+		"CLOSE_SHEET": "关闭",
+		"NEXT": "下一项",
+		"PREVIOUS": "上一项",
+		"SELECT": "选择已打开的项目",
+		"ARCHIVE": "归档或取消归档",
+		"DONE": "标记为完成或未完成",
+		"READ": "标记为已读或未读",
+		"REPLY": "回复",
+		"SEARCH": "搜索",
+		"CLOSE": "关闭该项目，清除选择",
+		"HELP": "显示这些快捷键"
+	},
+	"ACTIVITY": {
+		"TITLE": "动态",
+		"RECEIVED": "已接收",
+		"READ": "已读",
+		"ANSWERED": "已答复",
+		"SNOOZED": "暂缓至",
+		"DONE": "已标记为完成",
+		"ARCHIVED": "已归档"
+	},
+	"EMAIL": {
+		"UNKNOWN_SENDER": "未知发件人",
+		"TO": "致 {{ to }}",
+		"ATTACHMENTS": "附件：{{ count }}",
+		"SPAM": {
+			"suspect": "这封邮件看起来可疑。请谨慎对待其中的链接和附件。",
+			"spam": "这封邮件已被标记为垃圾邮件。"
+		}
+	},
+	"BADGE_LABEL": "收件箱：{{ count }} 条未读",
+	"HEADER_MENU": {
+		"SEE_ALL": "在收件箱中查看全部",
+		"EMPTY": "没有新内容。你已全部处理完毕。",
+		"ERROR": "收件箱加载失败。",
+		"LOADING": "加载中…"
+	},
+	"DUE": "到期时间 {{ date }}",
+	"ANSWERED": "已于 {{ date }} 答复",
+	"ROUTED": "已投递：{{ routed }}",
+	"ALREADY_DECIDED": "已在 {{ source }} 中作出决定：这是它持有的答复。",
+	"THE_SOURCE": "来源",
+	"TABS": {
+		"all": "全部",
+		"decisions": "决策",
+		"email": "邮件",
+		"notifications": "通知",
+		"snoozed": "已暂缓",
+		"done": "已完成",
+		"archived": "已归档"
+	},
+	"FILTERS": {
+		"KIND": "类型",
+		"ALL_KINDS": "所有类型",
+		"SOURCE": "来源",
+		"ALL_SOURCES": "所有来源",
+		"UNREAD": "仅未读",
+		"SEARCH": "搜索",
+		"CLEAR": "清除筛选条件"
+	},
+	"KIND": {
+		"QUESTION": "问题",
+		"APPROVAL": "审批",
+		"ESCALATION": "升级",
+		"NOTICE": "通知",
+		"NOTIFICATION": "通知",
+		"EMAIL": "邮件"
+	},
+	"SOURCE": {
+		"EVER_WORKS": "Ever Works",
+		"EMAIL": "邮件",
+		"GAUZY": "Gauzy",
+		"SYSTEM": "系统"
+	},
+	"STATUS": {
+		"OPEN": "待处理",
+		"ANSWERED": "已答复",
+		"RESOLVED": "已解决",
+		"CANCELLED": "已取消"
+	},
+	"PRIORITY": {
+		"low": "低",
+		"normal": "普通",
+		"high": "高",
+		"urgent": "紧急"
+	},
+	"ESCALATION": {
+		"DECISION": "需要决策",
+		"ATTEMPTED": "已尝试",
+		"CONFIDENCE": "置信度"
+	},
+	"REPLY": {
+		"OPTIONS": "选项",
+		"RECOMMENDED": "推荐",
+		"TEXT": "回复",
+		"REASON": "原因（必填）",
+		"NOTE": "备注",
+		"RESOLVE_NOTE": "解决备注",
+		"REASON_REQUIRED": "此项要求答复时附带原因。",
+		"PLACEHOLDER": "撰写回复…",
+		"SEND": "发送"
+	},
+	"APPROVAL": {
+		"APPROVE": "批准",
+		"REJECT": "拒绝"
+	},
+	"ACTIONS": {
+		"MARK_READ": "标记为已读",
+		"MARK_UNREAD": "标记为未读",
+		"ARCHIVE": "归档",
+		"UNARCHIVE": "取消归档",
+		"MARK_DONE": "标记为完成",
+		"MARK_NOT_DONE": "未完成",
+		"UNSNOOZE": "暂缓至 {{ date }}：立即唤醒",
+		"MARK_ALL_READ": "全部标记为已读"
+	},
+	"SNOOZE": {
+		"MENU": "暂缓",
+		"hour": "暂缓 1 小时",
+		"tomorrow": "暂缓至明天",
+		"next-week": "暂缓至下周"
+	},
+	"OPEN": {
+		"task": "打开任务",
+		"comment": "打开评论",
+		"project": "打开项目",
+		"agent": "打开代理",
+		"estimate": "打开估算"
+	},
+	"NOTIFICATIONS": {
+		"NO_EMPLOYEE": "通知面向员工；此账户没有员工档案。",
+		"ERROR": "通知加载失败。",
+		"EMPTY": "没有通知。",
+		"ALL_READ": "已全部读完",
+		"FROM": "来自 {{ name }}",
+		"TYPE": {
+			"Payment": "付款",
+			"Assignment": "指派",
+			"Invitation": "邀请",
+			"Mention": "提及",
+			"Comment": "评论",
+			"Message": "消息",
+			"Broadcast": "公告",
+			"RateChangeRequest": "费率变更请求",
+			"TaskUpdate": "任务更新",
+			"TimerReminder": "计时器提醒",
+			"Invoice": "发票",
+			"Meeting": "会议",
+			"TaskDueReminder": "任务到期",
+			"BoardShare": "看板已共享",
+			"BoardMention": "看板提及"
+		}
+	},
+	"SETTINGS": {
+		"MENU_PROVIDERS": "收件箱服务商",
+		"UNAVAILABLE": "此安装未启用收件箱的电子邮件功能。",
+		"FORBIDDEN": "管理收件箱电子邮件需要管理邮箱的权限。",
+		"COPY": "复制",
+		"EDIT": "编辑",
+		"DELETE": "删除",
+		"CANCEL": "取消",
+		"SAVE": "保存",
+		"ERRORS": {
+			"LOAD": "电子邮件设置加载失败。",
+			"SAVE": "保存失败。请重试。",
+			"ACTION": "操作未成功。请重试。"
+		},
+		"TOAST": {
+			"SAVED": "已保存。",
+			"ADDED": "已添加。",
+			"DELETED": "已删除。",
+			"COPIED": "已复制到剪贴板。"
+		},
+		"CAPABILITY": {
+			"INBOUND": "接收",
+			"OUTBOUND": "发送",
+			"CUSTOM_DOMAINS": "自定义域名"
+		},
+		"STATUS": {
+			"ACTIVE": "已启用",
+			"ERROR": "连接测试失败",
+			"DISABLED": "已禁用"
+		},
+		"PROVIDERS": {
+			"TITLE": "收件箱服务商",
+			"SUBTITLE": "此服务器可通过其接收和发送邮件的电子邮件服务商，以及你在这些服务商处的账户。",
+			"AVAILABLE": "可用服务商",
+			"ADD": "添加账户",
+			"NO_PROVIDERS": "此服务器未加载任何电子邮件服务商。",
+			"ACCOUNTS": "账户",
+			"NO_ACCOUNTS": "还没有账户。平台地址无需账户；自定义域名通过一个账户接收邮件。",
+			"ADD_TITLE": "添加服务商账户",
+			"EDIT_TITLE": "编辑 {{ name }}",
+			"PROVIDER": "服务商",
+			"NAME": "名称",
+			"SCOPE": "适用",
+			"SCOPE_ORGANIZATION": "此组织",
+			"SCOPE_TENANT": "所有组织",
+			"DEFAULT_OUTBOUND": "通过此账户发送此范围的出站邮件",
+			"DEFAULT_OUTBOUND_HINT": "来自收件箱的回复及此范围的其他邮件将使用它，而不是 SMTP。",
+			"IS_DEFAULT_OUTBOUND": "默认出站",
+			"CONFIGURATION": "配置",
+			"TEST": "测试连接",
+			"ENABLE": "启用",
+			"DISABLE": "禁用",
+			"MAKE_DEFAULT": "设为默认出站",
+			"TENANT_READ_ONLY": "此账户适用于所有组织：更改它需要编辑所有组织的权限。",
+			"NOT_LOADED": "此服务器未加载此服务商：该账户不接收也不发送任何内容。",
+			"DELETE_CONFIRM": "删除此账户？此后不会通过它接收或发送任何内容。",
+			"WEBHOOK_URL": "Webhook URL",
+			"WEBHOOK_HINT": "将此 URL 粘贴到服务商的入站 webhook 设置中。",
+			"WEBHOOK_SHOWN_ONCE": "此服务商的 webhook URL 携带凭证：它仅在创建账户时显示过一次。请编辑该账户并生成新凭证以查看新 URL。",
+			"SECRETS_SET": "密钥已设置",
+			"LAST_CHECK": "上次连接测试",
+			"NEVER_CHECKED": "从未",
+			"LAST_ERROR": "上次错误",
+			"CHECK_OK": "连接正常。",
+			"CHECK_FAILED": "连接测试失败。"
+		},
+		"FORM": {
+			"CHOOSE": "选择",
+			"NONE": "无",
+			"SECRET_SET": "已设置",
+			"SECRET_NOT_SET": "未设置",
+			"SECRET_KEEP": "留空以保留已存储的值；输入以替换它",
+			"SECRET_ENTER": "输入值",
+			"CLEAR_SECRET": "清除已存储的值",
+			"GENERATED_ON_CREATE": "保存账户时由服务器生成，并仅显示一次。",
+			"ROTATE": "保存时生成新值（当前值将失效）",
+			"NO_FIELDS": "此服务商无需配置。",
+			"ERRORS": {
+				"REQUIRED": "必填。",
+				"NUMBER": "请输入数字。",
+				"INTEGER": "请输入整数。",
+				"MIN": "至少为 {{ min }}。",
+				"MAX": "至多为 {{ max }}。",
+				"MIN_LENGTH": "至少 {{ min }} 个字符。",
+				"MAX_LENGTH": "至多 {{ max }} 个字符。",
+				"PATTERN": "格式不符合预期。",
+				"EMAIL": "请输入电子邮件地址。",
+				"HOSTNAME": "请输入主机名。",
+				"URL": "请输入一个 https URL。",
+				"SINGLE_LINE": "仅限一行。",
+				"OPTION": "请选择一个选项。",
+				"UNSUPPORTED": "此字段的类型不受表单支持。"
+			}
+		},
+		"ONE_TIME": {
+			"TITLE": "仅显示一次",
+			"WARNING": "请立即复制这些值：它们无法再次显示。丢失一个就意味着需要生成新的。",
+			"ACK": "我已复制",
+			"PROVIDER_HINT": "将它们粘贴到服务商的设置中。",
+			"MAILBOX_HINT": "将其提供给递送此邮箱邮件的中继。"
+		},
+		"MENU_MAILBOXES": "收件箱邮箱",
+		"OWNER": {
+			"EMPLOYEE": "员工",
+			"ORGANIZATION": "组织",
+			"TEAM": "团队"
+		},
+		"KIND": {
+			"PLATFORM": "平台地址",
+			"CUSTOM_DOMAIN": "自定义域名",
+			"FORWARDING": "转发",
+			"CONNECTED": "已连接邮箱"
+		},
+		"KIND_HINT": {
+			"PLATFORM": "此服务器邮件域上的地址，为所有者分配：无需设置。",
+			"CUSTOM_DOMAIN": "你自己域名上的地址：通过 DNS 记录验证域名，并通过服务商账户接收邮件。",
+			"FORWARDING": "你将现有邮箱转发到的平台地址：无需更改 DNS。"
+		},
+		"DOMAIN_STATUS": {
+			"PENDING": "等待 DNS",
+			"VERIFIED": "已验证",
+			"FAILED": "记录缺失"
+		},
+		"DOMAIN_STATUS_HINT": {
+			"PENDING": "在找到下面的 TXT 记录之前，发往此地址的邮件不会被接收。DNS 更改可能需要一段时间才能生效。",
+			"VERIFIED": "域名已验证：邮件会被接收。",
+			"FAILED": "域名已验证，但其 TXT 记录已丢失：邮件不再被接收。请恢复该记录。"
+		},
+		"MAILBOXES": {
+			"TITLE": "收件箱邮箱",
+			"SUBTITLE": "你的组织接收邮件的地址：共享邮箱和每位员工自己的邮箱。",
+			"ADD": "添加邮箱",
+			"ADD_TITLE": "添加邮箱",
+			"EDIT_TITLE": "编辑 {{ address }}",
+			"CREATE": "创建",
+			"OWNER": "所有者",
+			"KIND": "接收方式",
+			"LOCAL_PART": "地址",
+			"DOMAIN": "域名",
+			"ACCOUNT": "服务商账户",
+			"ACCOUNT_MISSING": "无（账户已被移除或禁用）",
+			"NO_RECEIVING_ACCOUNT": "还没有可接收邮件的服务商账户：请先在 设置 → 收件箱服务商 中添加一个。",
+			"NAME_PART": "名称部分（可选）",
+			"NAME_PART_PLACEHOLDER": "support",
+			"ADDRESS_PREVIEW": "地址将为 {{ name }}.<organization>@{{ domain }}；留空时，名称部分取自所有者。",
+			"FORWARD_FROM": "转发自（可选）",
+			"DISPLAY_NAME": "显示名称",
+			"ALLOWLIST": "发件人允许列表",
+			"ALLOWLIST_PLACEHOLDER": "billing@vendor.test 或 @vendor.test，每行一个",
+			"ALLOWLIST_HINT": "留空：接受来自任何通过检查的发件人的邮件。",
+			"MAKE_DEFAULT_ON_CREATE": "将其设为所有者的默认邮箱",
+			"IS_DEFAULT_TOGGLE": "所有者的默认邮箱",
+			"LIST_UNAVAILABLE": "此列表加载失败（需要查看它的权限）。",
+			"AGENT_TITLE": "Ever Works",
+			"AGENT": "将邮件交给 Ever Works 代理",
+			"NO_AGENT": "无代理",
+			"AGENT_HINT": "此邮箱接收的每封邮件都会传递给代理，代理会在 Ever Works 中处理它。",
+			"AGENTS_UNAVAILABLE": "无法列出代理。",
+			"NO_AGENTS": "此组织中没有 Ever Works 代理：请先在 集成 中连接 Ever Works。",
+			"AGENT_MIRROR_HINT": "若还要在收件箱中查看代理自己的邮件，请在 集成 → Ever Works → 实体和方向 中开启“代理电子邮件”。",
+			"PLATFORM_DOMAIN": "平台地址分配在 {{ domain }} 上。",
+			"NO_PLATFORM_DOMAIN": "此服务器没有平台邮件域（GAUZY_INBOX_DOMAIN）：只能添加自定义域名邮箱。",
+			"AUTO_PROVISION": "为每位新员工创建邮箱",
+			"PROVISION_EMPLOYEES": "立即创建缺失的员工邮箱",
+			"PROVISION_DEFAULT": "创建默认组织邮箱",
+			"AUTO_PROVISION_HINT": "代理员工永远不会自动获得邮箱。",
+			"PROVISIONED": "已创建 {{ count }} 个邮箱。",
+			"NOTHING_TO_PROVISION": "没有缺失的邮箱。",
+			"GROUP_SHARED": "共享邮箱",
+			"GROUP_PERSONAL": "个人邮箱",
+			"EMPTY_SHARED": "还没有共享邮箱。",
+			"EMPTY_PERSONAL": "还没有员工邮箱。",
+			"IS_DEFAULT": "默认",
+			"INACTIVE": "未激活",
+			"AUTO": "自动创建",
+			"MEMBERS": "成员",
+			"MAKE_DEFAULT": "设为默认",
+			"ACTIVATE": "激活",
+			"DEACTIVATE": "停用",
+			"ROTATE_SECRET": "新的中继密钥",
+			"ROTATE_CONFIRM": "生成新的中继密钥？当前密钥将立即失效。",
+			"ADDRESS": "地址",
+			"RELAY_SECRET": "中继密钥",
+			"DOMAIN_STATUS": "域名",
+			"CHECK_DNS": "立即检查 DNS",
+			"DOMAIN_VERIFIED": "域名已验证。",
+			"DOMAIN_NOT_VERIFIED": "尚未找到 TXT 记录。",
+			"DNS_RECORDS": "需创建的 DNS 记录",
+			"DNS_TYPE": "类型",
+			"DNS_NAME": "名称",
+			"DNS_VALUE": "值",
+			"MX_HINT": "将该域名的 MX 记录指向 {{ account }} 的入站服务器（参见其文档）。",
+			"DNS_UNAVAILABLE": "无法读取 DNS 记录：请尝试“立即检查 DNS”。",
+			"FORWARDING": "转发",
+			"FORWARD_FROM_TO": "将 {{ from }} 的邮件转发至 {{ to }}。",
+			"FORWARD_TO": "将你希望在收件箱中收到的邮件转发至 {{ to }}。",
+			"MESSAGES": "消息",
+			"LAST_MESSAGE": "最近",
+			"ERRORS": {
+				"LOCAL_PART": "仅限字母、数字、连字符和点（至多 64 个）。",
+				"DOMAIN": "请输入形如 example.test 的域名。",
+				"RESERVED_DOMAIN": "该域名属于平台。",
+				"ALLOWLIST": "{{ entry }} 既不是地址也不是 @domain。",
+				"ALLOWLIST_MAX": "至多 {{ max }} 条。",
+				"NO_PLATFORM_DOMAIN": "此服务器没有平台邮件域：请选择自定义域名。"
+			}
+		},
+		"MEMBERS": {
+			"TITLE": "{{ address }} 的成员",
+			"HINT": "成员接收邮件；管理员还可放行被扣留的邮件并阅读原始消息。没有成员时，团队邮箱会送达该团队，组织邮箱会送达管理邮箱的用户。",
+			"LOAD_ERROR": "成员加载失败。",
+			"USERS_FORBIDDEN": "根据你的权限无法列出该组织的用户。",
+			"NO_USERS": "未找到用户。",
+			"COUNT": "{{ count }} 位成员",
+			"ROLE": {
+				"READER": "读者",
+				"MANAGER": "管理员"
+			}
+		}
+	},
+	"MY_MAILBOX": {
+		"LINK": "我的邮箱",
+		"TITLE": "我的邮箱",
+		"SUBTITLE": "邮件会送达你收件箱的地址。",
+		"BACK": "返回收件箱",
+		"FORBIDDEN": "你的账户无法查看收件箱邮箱。",
+		"ERROR": "你的邮箱加载失败。",
+		"SHARED": "共享",
+		"PERSONAL": "个人",
+		"MESSAGES": "{{ count }} 条消息",
+		"EMPTY": "你还没有邮箱。管理员可以在 设置 → 收件箱邮箱 中创建一个。",
+		"MANAGE": "管理邮箱"
+	},
+	"NOTIFICATION_SETTINGS": {
+		"MENU": "通知",
+		"TITLE": "通知",
+		"SUBTITLE": "什么内容会通知你，以及如何通知：始终进入你的收件箱，或立即通过电子邮件，或每日摘要。",
+		"NO_EMPLOYEE": "通知属于你在组织中的员工档案，而此账户在这里没有员工档案。",
+		"FORBIDDEN": "这些设置无权查看。",
+		"LOAD_ERROR": "你的通知设置加载失败。",
+		"SAVE_FAILED": "该设置未保存。请重试。",
+		"KINDS_TITLE": "类型",
+		"KINDS_HINT": "关闭某一类型会停止其电子邮件和浏览器通知；其通知仍会到达你的铃铛和收件箱。类型旁的选择框决定其电子邮件如何发出。",
+		"KINDS": {
+			"ASSIGNMENT": { "TITLE": "指派", "TEXT": "有人将任务指派给你。" },
+			"MENTION": { "TITLE": "提及", "TEXT": "有人在评论中输入 @ 和你的名字。" },
+			"COMMENT": { "TITLE": "评论", "TEXT": "有人评论了你关注的任务。" },
+			"INVITATION": { "TITLE": "邀请", "TEXT": "有人邀请你加入团队。" },
+			"MESSAGE": { "TITLE": "消息", "TEXT": "有人向你发送私信。" },
+			"PAYMENT": { "TITLE": "付款", "TEXT": "为你记录了一笔付款。" }
+		},
+		"MODE_LABEL": "电子邮件",
+		"MODE": {
+			"default": "同每种类型（{{mode}}）",
+			"immediate": "立即",
+			"digest": "在每日摘要中",
+			"off": "从不"
+		},
+		"EMAIL_TITLE": "电子邮件",
+		"EMAIL_HINT": "除非某类型自己的选择框另有说明，否则该类型通过电子邮件通知你的方式。",
+		"EMAIL_NOTICE": {
+			"OFF": "此服务器不会发送通知电子邮件。你的选择会被保留，并在其开始发送时生效。",
+			"UNAVAILABLE": "目前没有邮件服务器为此组织应答，因此通知电子邮件无法发出。你的选择会被保留。"
+		},
+		"DEFAULT_LABEL": "每种类型",
+		"DEFAULT_TEXT": "立即、在每日摘要中，或从不。",
+		"QUIET_TITLE": "免打扰时段和摘要",
+		"QUIET_LABEL": "免打扰时段",
+		"QUIET_TEXT": "在此期间（{{timeZone}}）不发送电子邮件；它会等待该时段结束。",
+		"QUIET_FROM": "从",
+		"QUIET_TO": "至",
+		"DIGEST_LABEL": "每日摘要",
+		"DIGEST_TEXT": "每天一封电子邮件，在此时间，包含设为摘要的条目。",
+		"PUSH_TITLE": "浏览器通知",
+		"PUSH_HINT": "当有新内容到达你的收件箱时，在此设备上显示通知，即使应用未打开。",
+		"PUSH_LABEL": "此设备上的通知",
+		"PUSH_FAILED": "浏览器通知更改失败。请重试。",
+		"PUSH_RETRY_FAILED": "仍无法确认此浏览器的通知。请稍后重试，或关闭通知。",
+		"PUSH_STATE": {
+			"on": "此浏览器会显示你收件箱的新条目。",
+			"off": "此浏览器已关闭。",
+			"sync-failed": "无法为你的账户确认此浏览器的通知：你的新条目可能无法到达此处，或此前某次登录的条目仍可能到达。请重试，或关闭通知。",
+			"blocked": "此站点的通知已被阻止：请在浏览器设置中允许它们，然后开启此项。",
+			"unsupported": "此浏览器无法显示通知。"
+		}
+	}
+}

@@ -1,0 +1,529 @@
+@use 'themes' as *;
+@use 'var' as v;
+
+$radius: nb-theme(border-radius);
+$hairline: 1px solid var(--gauzy-border-default-color);
+
+:host {
+  display: flex;
+  flex-direction: column;
+  flex: 1 1 auto;
+  min-height: 0;
+  height: auto;
+  overflow-y: auto;
+  background-color: var(--gauzy-card-2);
+  @include nb-ltr(border-radius, 0 $radius $radius $radius);
+  @include nb-rtl(border-radius, $radius 0 $radius $radius);
+
+  // The photo's own colors, named once here from the theme: the veil over the photo on hover, and the camera drawn
+  // on it. (The viewer opens in an overlay outside this element, so its backdrop is named on .photo-viewer.)
+  --account-photo-scrim: var(--overlay-backdrop-background-color);
+  --account-photo-scrim-icon: var(--text-control-color);
+}
+
+.account {
+  display: flex;
+  align-items: stretch;
+  gap: 1rem;
+  padding: 1rem;
+  flex: 1 0 auto;
+  min-height: 0;
+}
+
+.account__panel {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  min-height: 0;
+  background-color: var(--gauzy-card-3);
+  border: $hairline;
+  border-radius: $radius;
+}
+
+.account__panel--identity {
+  flex: 0 1 min(23rem, 36%);
+  align-items: stretch;
+  padding: 1.125rem 1.25rem;
+  text-align: start;
+}
+
+.account__panel--form {
+  flex: 1 1 auto;
+}
+
+.account__avatar-wrap {
+  position: relative;
+  flex: 0 0 auto;
+  width: 80px;
+  height: 80px;
+}
+
+.account__avatar {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: 100%;
+  padding: 0;
+  border-radius: 50%;
+  overflow: hidden;
+  border: 1px solid var(--gauzy-border-default-color);
+  background-color: var(--gauzy-sidebar-background-3);
+  cursor: pointer;
+
+  &:focus-visible {
+    outline: 2px solid var(--color-primary-500);
+    outline-offset: 2px;
+  }
+
+  &:hover .account__avatar-scrim,
+  &:focus-visible .account__avatar-scrim {
+    opacity: 1;
+  }
+}
+
+.account__avatar--busy {
+  cursor: progress;
+}
+
+.account__avatar-image {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  box-shadow: none;
+}
+
+.account__avatar-image--empty {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--text-hint-color);
+
+  nb-icon {
+    font-size: 1.75rem;
+    width: 1.75rem;
+    height: 1.75rem;
+  }
+}
+
+// Darkens the photo on hover with a camera in the middle, so the circle reads as the way to change it.
+.account__avatar-scrim {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  background-color: var(--account-photo-scrim);
+  color: var(--account-photo-scrim-icon);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.15s ease-in-out;
+
+  nb-icon {
+    font-size: 1.375rem;
+    width: 1.375rem;
+    height: 1.375rem;
+  }
+}
+
+.account__avatar-badge {
+  position: absolute;
+  bottom: 0;
+  inset-inline-end: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  border: 2px solid var(--gauzy-card-3);
+  background-color: var(--color-primary-500);
+  color: var(--text-control-color);
+  pointer-events: none;
+
+  nb-icon {
+    font-size: 0.75rem;
+    width: 0.75rem;
+    height: 0.75rem;
+  }
+}
+
+.account__photo-input {
+  display: none;
+}
+
+// Two equal buttons under the identity block: one calm style, neither louder than the other.
+.account__photo-actions {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.5rem;
+  width: 100%;
+  margin-top: 1rem;
+}
+
+.account__photo-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.375rem;
+  min-width: 0;
+  height: 2rem;
+  padding: 0 0.75rem;
+  border: $hairline;
+  border-radius: $radius;
+  background-color: var(--gauzy-card-2);
+  color: var(--gauzy-text-color-1);
+  font-size: 0.75rem;
+  font-weight: 600;
+  line-height: 1;
+  cursor: pointer;
+  transition:
+    background-color 0.15s ease-in-out,
+    border-color 0.15s ease-in-out;
+
+  span {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  nb-icon {
+    flex: 0 0 auto;
+    font-size: 1rem;
+    width: 1rem;
+    height: 1rem;
+    color: var(--text-hint-color);
+  }
+
+  &:hover:not(:disabled) {
+    background-color: var(--color-basic-transparent-hover);
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--color-primary-500);
+    outline-offset: 1px;
+  }
+
+  &:disabled {
+    opacity: 0.5;
+    cursor: default;
+  }
+}
+
+.photo-menu {
+  margin: 0;
+  padding: 0.25rem 0;
+  min-width: 11rem;
+  list-style: none;
+}
+
+.photo-menu__item {
+  display: flex;
+  align-items: center;
+  gap: 0.625rem;
+  width: 100%;
+  padding: 0.5rem 0.875rem;
+  border: 0;
+  background: transparent;
+  color: var(--text-basic-color);
+  font-size: 0.8125rem;
+  text-align: start;
+  cursor: pointer;
+
+  nb-icon {
+    font-size: 1rem;
+    width: 1rem;
+    height: 1rem;
+    color: var(--text-hint-color);
+  }
+
+  &:hover,
+  &:focus-visible {
+    background-color: var(--color-basic-transparent-hover);
+    outline: none;
+  }
+}
+
+.photo-menu__item--danger,
+.photo-menu__item--danger nb-icon {
+  color: var(--text-danger-color);
+}
+
+.photo-viewer {
+  --account-photo-viewer-background: var(--gauzy-card-1);
+
+  width: min(32rem, calc(100vw - 2rem));
+  margin: 0;
+}
+
+.photo-viewer__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+.photo-viewer__name {
+  font-size: 0.9375rem;
+  font-weight: 600;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.photo-viewer__close {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex: 0 0 auto;
+  width: 2rem;
+  height: 2rem;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: var(--text-hint-color);
+  cursor: pointer;
+
+  &:hover {
+    background-color: var(--color-basic-transparent-hover);
+  }
+
+  nb-icon {
+    font-size: 1.25rem;
+  }
+}
+
+.photo-viewer__body {
+  display: flex;
+  justify-content: center;
+  padding: 0;
+  background-color: var(--account-photo-viewer-background);
+}
+
+.photo-viewer__image {
+  display: block;
+  max-width: 100%;
+  max-height: 75vh;
+  object-fit: contain;
+}
+
+.account__head {
+  display: flex;
+  align-items: center;
+  gap: 0.875rem;
+  width: 100%;
+  min-width: 0;
+}
+
+.account__identity {
+  flex: 1 1 auto;
+  min-width: 0;
+  text-align: start;
+}
+
+.account__name-row {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.25rem 0.375rem;
+}
+
+.account__name {
+  font-size: 0.75rem;
+  font-weight: 600;
+  line-height: 1rem;
+  letter-spacing: -0.01em;
+  color: var(--gauzy-text-color-1);
+  overflow-wrap: anywhere;
+}
+
+.account__role {
+  margin-top: 0.125rem;
+  font-size: 0.6875rem;
+  line-height: 0.9375rem;
+  color: nb-theme(text-hint-color);
+}
+
+.account__blurb {
+  margin: 0.25rem 0 0;
+  font-size: 0.6875rem;
+  line-height: 0.9375rem;
+  color: nb-theme(text-hint-color);
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  overflow-wrap: anywhere;
+}
+
+.account__chips {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.25rem;
+  margin-top: 0.375rem;
+  &:not(:has(.account__chip)) {
+    display: none;
+  }
+}
+
+.account__chip {
+  display: inline-flex;
+  align-items: center;
+  height: 1rem;
+  padding: 0 0.375rem;
+  border-radius: 0.5rem;
+  font-size: 0.625rem;
+  font-weight: 600;
+  line-height: 1;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.account__chip--success {
+  background-color: nb-theme(color-success-transparent-100);
+  color: nb-theme(text-success-color);
+}
+
+.account__chip--danger {
+  background-color: nb-theme(color-danger-transparent-100);
+  color: nb-theme(text-danger-color);
+}
+
+.account__chip--warning {
+  background-color: nb-theme(color-warning-transparent-100);
+  color: nb-theme(text-warning-color);
+}
+
+.account__chip--info {
+  background-color: nb-theme(color-info-transparent-100);
+  color: nb-theme(text-info-color);
+}
+
+.account__facts {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-content: space-between;
+  gap: 0 1.25rem;
+  flex: 1 1 auto;
+  width: 100%;
+  margin-top: 1.125rem;
+  min-height: 0;
+  text-align: start;
+}
+
+.account__group,
+.account__stats {
+  display: contents;
+}
+
+.account__group-title {
+  grid-column: 1 / -1;
+  margin: 0.75rem 0 0.125rem;
+  font-size: 0.625rem;
+  font-weight: 600;
+  line-height: 0.875rem;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: nb-theme(text-disabled-color);
+}
+
+.account__group:first-child .account__group-title {
+  margin-top: 0;
+}
+
+.account__stat {
+  padding: 0.3125rem 0;
+  border-top: $hairline;
+  min-width: 0;
+
+  dt {
+    font-size: 0.6875rem;
+    line-height: 0.9375rem;
+    font-weight: 400;
+    color: nb-theme(text-hint-color);
+    overflow-wrap: anywhere;
+  }
+
+  dd {
+    margin: 0;
+    font-size: 0.6875rem;
+    line-height: 0.9375rem;
+    font-weight: 600;
+    color: var(--gauzy-text-color-1);
+    overflow-wrap: anywhere;
+  }
+}
+
+.account__form {
+  display: flex;
+  flex-direction: column;
+  flex: 1 1 auto;
+  min-height: 0;
+}
+
+.account__fields {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0 1.25rem;
+  align-content: start;
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow-y: auto;
+  padding: 1.25rem;
+
+  .form-group {
+    min-width: 0;
+    margin-bottom: 1.25rem;
+  }
+}
+
+.account__actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 0.75rem;
+  padding: 0.875rem 1.25rem;
+  border-top: $hairline;
+
+  button {
+    min-width: 7.5rem;
+  }
+}
+
+@media only screen and (max-width: v.$break-lg) {
+  .account {
+    flex-direction: column;
+  }
+
+  .account__panel--identity {
+    flex: 0 0 auto;
+  }
+
+  .account__facts {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    align-content: start;
+  }
+}
+
+@media only screen and (max-width: v.$break-md) {
+  .account {
+    padding: 0.75rem;
+    gap: 0.75rem;
+  }
+
+  .account__fields {
+    grid-template-columns: minmax(0, 1fr);
+    padding: 1rem;
+  }
+
+  .account__actions {
+    padding: 0.875rem 1rem;
+  }
+
+  .account__facts {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}

@@ -1,0 +1,311 @@
+<nb-card class="editable team-dialog">
+	<nb-card-header class="team-header">
+		<h5 class="title">
+			{{ (team ? 'FORM.LABELS.EDIT_TEAM' : 'FORM.LABELS.ADD_TEAM') | translate }}
+		</h5>
+		<button type="button" class="close-button" [attr.aria-label]="'BUTTONS.CLOSE' | translate" (click)="cancel()">
+			<nb-icon icon="close-outline" aria-hidden="true"></nb-icon>
+		</button>
+	</nb-card-header>
+
+	<nb-card-body class="team-body">
+		<form class="team-form" [formGroup]="form">
+			<!-- What the team is: its picture beside its name and, once it exists, what identifies it. -->
+			<div class="identity" [class.identity--edit]="!!team">
+				<div class="picture" [class.has-image]="!!form.get('imageUrl').value">
+					<ngx-image-uploader
+						[folder]="'team_avatars'"
+						[ariaLabel]="'INVENTORY_PAGE.SELECT_IMAGE' | translate"
+						(uploadedImageAsset)="updateImageAsset($event)"
+						(uploadImageAssetError)="handleImageUploadError($event)"
+					></ngx-image-uploader>
+					@if (form.get('imageUrl').value) {
+					<img class="picture-image" [src]="form.get('imageUrl').value" alt="" />
+					}
+					<!-- The picker's mark: alone on an empty tile, over the picture on hover. -->
+					<span class="picture-mark" aria-hidden="true">
+						<nb-icon icon="image-outline"></nb-icon>
+					</span>
+				</div>
+
+				<div class="fields">
+					<div class="field">
+						<label class="label" for="teamName">
+							{{ 'FORM.PLACEHOLDERS.TEAM_NAME' | translate }}
+							<span class="required-mark" aria-hidden="true">*</span>
+						</label>
+						<input
+							id="teamName"
+							formControlName="name"
+							type="text"
+							nbInput
+							fullWidth
+							aria-required="true"
+							[placeholder]="'FORM.PLACEHOLDERS.TEAM_NAME' | translate"
+						/>
+					</div>
+
+					@if (team) {
+					<ng-container formGroupName="details">
+						<div class="field-row">
+							<div class="field">
+								<label class="label" for="teamPrefix">{{
+									'ORGANIZATIONS_PAGE.EDIT.TEAMS_PAGE.VIEW.PREFIX' | translate
+								}}</label>
+								<input id="teamPrefix" class="prefix-input" formControlName="prefix" type="text" nbInput fullWidth />
+							</div>
+							<div class="field">
+								<label class="label" for="teamSize">{{
+									'ORGANIZATIONS_PAGE.EDIT.TEAMS_PAGE.VIEW.TEAM_SIZE' | translate
+								}}</label>
+								<input id="teamSize" formControlName="teamSize" type="text" nbInput fullWidth />
+							</div>
+						</div>
+						<div class="field-row">
+							<div class="field">
+								<label class="label" id="teamEmojiLabel" for="teamEmoji">{{
+									'ORGANIZATIONS_PAGE.EDIT.TEAMS_PAGE.VIEW.EMOJI' | translate
+								}}</label>
+								<div class="emoji-field" [class.has-emoji]="!!emoji" (keyup.escape)="closeEmojis($event)">
+									<button
+										#emojiTrigger
+										id="teamEmoji"
+										type="button"
+										class="emoji-trigger"
+										aria-haspopup="listbox"
+										aria-labelledby="teamEmojiLabel teamEmoji"
+										[attr.aria-expanded]="isEmojisOpen"
+										[nbPopover]="emojiPicker"
+										nbPopoverPlacement="bottom"
+										nbPopoverTrigger="click"
+										[nbPopoverOffset]="4"
+										nbPopoverClass="team-emoji-popover"
+										(nbPopoverShowStateChange)="onEmojisToggled($event.isShown)"
+									>
+										@if (emoji) {
+										<span class="emoji-value">{{ emoji }}</span>
+										} @else {
+										<nb-icon icon="smiling-face-outline" aria-hidden="true"></nb-icon>
+										<span class="emoji-placeholder">{{
+											'ORGANIZATIONS_PAGE.EDIT.TEAMS_PAGE.FORM.EMOJI_CHOOSE' | translate
+										}}</span>
+										}
+										<nb-icon class="emoji-chevron" icon="chevron-down-outline" aria-hidden="true"></nb-icon>
+									</button>
+									@if (emoji) {
+									<button
+										type="button"
+										class="emoji-remove"
+										[attr.aria-label]="'BUTTONS.REMOVE' | translate"
+										[title]="'BUTTONS.REMOVE' | translate"
+										(click)="pickEmoji(null)"
+									>
+										<nb-icon icon="close-outline" aria-hidden="true"></nb-icon>
+									</button>
+									}
+								</div>
+
+								<ng-template #emojiPicker>
+									<div
+										class="emoji-grid"
+										role="listbox"
+										aria-labelledby="teamEmojiLabel"
+										(keydown)="onEmojiKeydown($event)"
+										(keyup.escape)="closeEmojis($event)"
+									>
+										@for (option of emojis; track option) {
+										<button
+											type="button"
+											role="option"
+											class="emoji-option"
+											[class.is-selected]="option === emoji"
+											[attr.aria-selected]="option === emoji"
+											[tabindex]="option === (emojis.includes(emoji) ? emoji : emojis[0]) ? 0 : -1"
+											(click)="pickEmoji(option)"
+										>
+											{{ option }}
+										</button>
+										}
+									</div>
+								</ng-template>
+							</div>
+							<div class="field">
+								<label class="label" for="teamColor">{{
+									'ORGANIZATIONS_PAGE.EDIT.TEAMS_PAGE.VIEW.COLOR' | translate
+								}}</label>
+								<!-- The color as a swatch inside its field, as in the tag dialog. -->
+								<div class="color-field ga-color-picker-field">
+									<span class="swatch" [style.background-color]="color || null" aria-hidden="true"></span>
+									<input
+										id="teamColor"
+										class="color-input"
+										nbInput
+										fullWidth
+										formControlName="color"
+										autocomplete="off"
+										aria-describedby="teamColorError"
+										[attr.aria-invalid]="form.get('details.color').invalid"
+										[colorPicker]="color"
+										cpOutputFormat="hex"
+										cpAlphaChannel="disabled"
+										cpPosition="auto"
+										cpWidth="248px"
+										(colorPickerChange)="onColorPicked($event)"
+									/>
+								</div>
+								@if (form.get('details.color').invalid) {
+								<p id="teamColorError" class="field-hint field-hint--error">
+									{{ 'ORGANIZATIONS_PAGE.EDIT.TEAMS_PAGE.FORM.COLOR_INVALID' | translate }}
+								</p>
+								}
+							</div>
+						</div>
+					</ng-container>
+					}
+				</div>
+			</div>
+
+			<!-- Who is in it. -->
+			<section class="group">
+				<h6 class="group-title">{{ 'ORGANIZATIONS_PAGE.EDIT.TEAMS_PAGE.MEMBERS' | translate }}</h6>
+				<div class="field-row">
+					<div class="field">
+						<ga-employee-multi-select
+							[label]="'FORM.LABELS.ADD_REMOVE_MANAGERS' | translate"
+							[placeholder]="'FORM.PLACEHOLDERS.ADD_REMOVE_MANAGERS' | translate"
+							[selectedEmployeeIds]="form.get('managerIds').value"
+							[allEmployees]="employees"
+							(selectedChange)="onManagersSelected($event)"
+						></ga-employee-multi-select>
+					</div>
+					<div class="field">
+						<ga-employee-multi-select
+							[label]="'FORM.LABELS.ADD_REMOVE_MEMBERS' | translate"
+							[placeholder]="'FORM.PLACEHOLDERS.ADD_REMOVE_MEMBERS' | translate"
+							[selectedEmployeeIds]="form.get('memberIds').value"
+							[allEmployees]="employees"
+							(selectedChange)="onMembersSelected($event)"
+						></ga-employee-multi-select>
+					</div>
+				</div>
+			</section>
+
+			<!-- What it works on. -->
+			<section class="group">
+				<h6 class="group-title">{{ 'ORGANIZATIONS_PAGE.PROJECTS' | translate }}</h6>
+				<div [class.field-row]="!!team">
+					<div class="field">
+						<ga-project-selector
+							formControlName="projects"
+							[shortened]="true"
+							[skipGlobalChange]="true"
+							[multiple]="true"
+							[showAllOption]="false"
+							[placeholder]="'FORM.PLACEHOLDERS.ADD_REMOVE_PROJECTS' | translate"
+							[defaultSelected]="false"
+							[label]="'FORM.PLACEHOLDERS.ADD_REMOVE_PROJECTS' | translate"
+							(onChanged)="onProjectsSelected($event)"
+						></ga-project-selector>
+					</div>
+					@if (team) {
+					<div class="field" formGroupName="details">
+						<label class="label" for="teamDefaultProject">{{
+							'ORGANIZATIONS_PAGE.EDIT.TEAMS_PAGE.FORM.DEFAULT_PROJECT' | translate
+						}}</label>
+						<ng-select
+							labelForId="teamDefaultProject"
+							formControlName="defaultProjectId"
+							[items]="defaultProjectOptions"
+							bindLabel="name"
+							bindValue="id"
+							appendTo="body"
+							[placeholder]="'ORGANIZATIONS_PAGE.EDIT.TEAMS_PAGE.FORM.DEFAULT_PROJECT' | translate"
+						></ng-select>
+						<p class="field-hint">
+							{{ 'ORGANIZATIONS_PAGE.EDIT.TEAMS_PAGE.FORM.DEFAULT_PROJECT_HINT' | translate }}
+						</p>
+					</div>
+					}
+				</div>
+			</section>
+
+			<!-- Who sees it, and what it asks of its members. -->
+			@if (team) {
+			<section class="group" formGroupName="details">
+				<h6 class="group-title">{{ 'ORGANIZATIONS_PAGE.EDIT.TEAMS_PAGE.VIEW.SETTINGS' | translate }}</h6>
+				<div class="field-row">
+					<div class="field">
+						<label class="label" id="teamVisibilityLabel" for="teamVisibility">{{
+							'ORGANIZATIONS_PAGE.EDIT.TEAMS_PAGE.VIEW.VISIBILITY' | translate
+						}}</label>
+						<nb-select #visibilitySelect fullWidth formControlName="public">
+							<nb-option [value]="false">{{
+								'ORGANIZATIONS_PAGE.EDIT.TEAMS_PAGE.VIEW.PRIVATE' | translate
+							}}</nb-option>
+							<nb-option [value]="true">{{
+								'ORGANIZATIONS_PAGE.EDIT.TEAMS_PAGE.VIEW.PUBLIC' | translate
+							}}</nb-option>
+						</nb-select>
+						<p class="field-hint">
+							{{
+								(form.get('details.public').value
+									? 'ORGANIZATIONS_PAGE.EDIT.TEAMS_PAGE.FORM.PUBLIC_HINT'
+									: 'ORGANIZATIONS_PAGE.EDIT.TEAMS_PAGE.FORM.PRIVATE_HINT'
+								) | translate
+							}}
+						</p>
+					</div>
+					<div class="field checks">
+						<nb-checkbox formControlName="shareProfileView">
+							{{ 'ORGANIZATIONS_PAGE.EDIT.TEAMS_PAGE.VIEW.SHARE_PROFILE_VIEW' | translate }}
+						</nb-checkbox>
+						<nb-checkbox formControlName="requirePlanToTrack">
+							{{ 'ORGANIZATIONS_PAGE.EDIT.TEAMS_PAGE.VIEW.REQUIRE_PLAN' | translate }}
+						</nb-checkbox>
+					</div>
+				</div>
+			</section>
+			}
+
+			<div class="field">
+				<ga-tags-color-input
+					[selectedTags]="form.get('tags').value"
+					(selectedTagsEvent)="selectedTagsEvent($event)"
+					[isOrgLevel]="true"
+				></ga-tags-color-input>
+			</div>
+		</form>
+	</nb-card-body>
+
+	<nb-card-footer class="team-footer">
+		@if (team?.createdAt) {
+		<dl class="record">
+			<div>
+				<dt>{{ 'ORGANIZATIONS_PAGE.EDIT.TEAMS_PAGE.VIEW.CREATED' | translate }}</dt>
+				<dd>{{ team.createdAt | dateFormat }}</dd>
+			</div>
+			@if (team.updatedAt) {
+			<div>
+				<dt>{{ 'ORGANIZATIONS_PAGE.EDIT.TEAMS_PAGE.VIEW.UPDATED' | translate }}</dt>
+				<dd>{{ team.updatedAt | dateFormat }}</dd>
+			</div>
+			}
+		</dl>
+		}
+		<div class="actions">
+			<button type="button" (click)="cancel()" nbButton status="basic" outline size="small">
+				{{ 'BUTTONS.CANCEL' | translate }}
+			</button>
+			<button
+				type="button"
+				[disabled]="form.invalid"
+				(click)="addOrEditTeams()"
+				nbButton
+				status="primary"
+				size="small"
+			>
+				{{ 'BUTTONS.SAVE' | translate }}
+			</button>
+		</div>
+	</nb-card-footer>
+</nb-card>

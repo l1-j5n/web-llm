@@ -1,0 +1,151 @@
+{
+	"TITLE": "Linear",
+	"UNAVAILABLE": "服务器上未加载 Linear 集成（LINEAR_ENABLED 已关闭）。",
+	"NOT_CONFIGURED": "服务器上未配置 Linear OAuth 应用（LINEAR_CLIENT_ID、LINEAR_CLIENT_SECRET、回调 URL）。在配置完成前，任何人都无法连接。",
+	"ERROR": "出错了。",
+	"RETRY": "重试",
+	"LOADING": "加载中…",
+	"COMMON": {
+		"SAVE": "保存",
+		"CANCEL": "取消",
+		"REMOVE": "移除",
+		"REFRESH": "刷新",
+		"BACK": "返回",
+		"YES": "是",
+		"NO": "否",
+		"NEVER": "从不"
+	},
+	"CONNECT": {
+		"TITLE": "连接你的 Linear 工作区",
+		"TEXT": "你将在 Linear 中为此平台授权，然后返回此处。之后即可将 Linear 团队映射到项目，将其问题导入为任务，并保持同步。",
+		"BUTTON": "连接 Linear",
+		"STARTING": "正在打开 Linear…"
+	},
+	"CALLBACK_ERRORS": {
+		"not_configured": "服务器上未配置 Linear OAuth 应用。",
+		"denied": "Linear 未授权该连接。",
+		"invalid_state": "连接流程已过期或已被使用。请重新开始。",
+		"exchange_failed": "Linear 拒绝了授权码。请重新开始流程。",
+		"workspace_unreadable": "授权后无法读取工作区。",
+		"not_saved": "无法保存该连接。"
+	},
+	"CONNECTED": {
+		"TITLE": "Linear 已连接",
+		"WORKSPACE": "工作区",
+		"CONNECTED_ON": "连接于",
+		"OPEN_SETTINGS": "打开设置",
+		"ATTENTION": "此连接需要处理：{{ reason }}",
+		"REASONS": {
+			"token_refused": "Linear 拒绝了令牌。请重新连接。"
+		}
+	},
+	"SETTINGS": {
+		"TITLE": "Linear 设置",
+		"OVERVIEW": "连接",
+		"DISCONNECT": "断开连接",
+		"DISCONNECT_CONFIRM": "从此组织断开 Linear？映射将被移除；已导入的任务会保留。",
+		"DISCONNECTED": "Linear 已断开连接。"
+	},
+	"MAPPINGS": {
+		"TITLE": "团队与项目",
+		"INTRO": "每个 Linear 团队映射到一个项目。入站会将团队的问题作为任务导入；出站会将项目的任务发送到该团队（每个项目一个出站映射）。",
+		"EMPTY": "尚未映射任何团队。",
+		"TEAM": "Linear 团队",
+		"PROJECT": "项目",
+		"DIRECTION": "方向",
+		"STATE_MAP": "每个 Linear 状态对应的任务状态",
+		"STATE_MAP_HINT": "每种 Linear 工作流状态类别下问题所获得的任务状态名称。",
+		"SYNC": "同步",
+		"ENABLED": "开",
+		"DISABLED": "关",
+		"ADD": "映射一个团队",
+		"ADDING": "保存中…",
+		"REMOVE_CONFIRM": "移除此映射？已导入的任务会保留。",
+		"IMPORT": "导入变更",
+		"IMPORT_FULL": "导入全部",
+		"IMPORT_STARTED": "导入已开始；请参见下方的运行记录。",
+		"LAST_IMPORT": "上次导入",
+		"LAST_ERROR": "上次错误",
+		"DIRECTIONS": {
+			"inbound": "入站（Linear → 任务）",
+			"outbound": "出站（任务 → Linear）",
+			"both": "双向"
+		},
+		"STATE_KINDS": {
+			"triage": "分诊",
+			"backlog": "待办",
+			"unstarted": "未开始",
+			"started": "已开始",
+			"completed": "已完成",
+			"canceled": "已取消"
+		},
+		"NO_TEAMS": "该工作区没有此连接可见的团队。"
+	},
+	"RUNS": {
+		"TITLE": "运行记录",
+		"EMPTY": "尚无运行记录。",
+		"KIND": "类型",
+		"FULL": "（完整）",
+		"STATUS": "状态",
+		"STARTED": "开始时间",
+		"FINISHED": "完成时间",
+		"COUNTS": "已创建 / 已更新 / 已跳过 / 已失败",
+		"CONFLICTS": "冲突",
+		"SHOW_CONFLICTS": "列出本次运行发现的冲突",
+		"ERROR": "错误",
+		"KINDS": {
+			"import": "导入",
+			"webhook": "Webhook"
+		},
+		"STATUSES": {
+			"running": "运行中",
+			"done": "已完成",
+			"failed": "已失败"
+		}
+	},
+	"CONFLICTS": {
+		"TITLE": "同步冲突",
+		"INTRO": "自上次一致以来，某字段在 Linear 和平台上都发生了更改。Linear 的值已应用到任务，任务的值保留在此处：保留 Linear 的值，或恢复任务的值（将变更发送出去的映射也会将其发送到问题）。",
+		"STATUSES": {
+			"open": "未解决",
+			"resolved": "已解决"
+		},
+		"RUN_FILTER": "由一次运行发现。",
+		"SHOW_ALL": "显示每次运行",
+		"EMPTY": "没有未解决的冲突。",
+		"EMPTY_RESOLVED": "没有已解决的冲突。",
+		"TASK": "任务",
+		"OPEN_TASK": "打开任务",
+		"ITEM": "Linear 问题 {{ id }}",
+		"FIELD": "字段",
+		"PLATFORM_VALUE": "任务的值",
+		"EXTERNAL_VALUE": "Linear 的值（已应用）",
+		"EMPTY_VALUE": "空",
+		"SHOW_FULL": "显示全部",
+		"SHOW_LESS": "收起",
+		"FOUND": "发现时间",
+		"RESOLVE": "解决",
+		"RESOLUTION": "解决方案",
+		"SHOW_MORE": "显示更早的冲突",
+		"KEEP_EXTERNAL": "保留 Linear 的值",
+		"KEEP_PLATFORM": "恢复任务的值",
+		"KEPT_EXTERNAL": "已解决：任务保留其当前值。",
+		"KEPT_PLATFORM": "任务的值已写回。",
+		"FIELDS": {
+			"title": "标题",
+			"description": "描述",
+			"status": "状态",
+			"priority": "优先级",
+			"dueDate": "截止日期"
+		},
+		"RESOLUTIONS": {
+			"kept_external": "保留了 Linear 的值",
+			"kept_platform": "恢复了任务的值",
+			"superseded": "被更晚的冲突取代"
+		},
+		"ERRORS": {
+			"STALE": "自发现冲突以来任务已更改，因此其值未被写回。请保留 Linear 的值，或编辑任务。",
+			"NOT_FOUND": "此冲突已经解决；列表已重新读取。"
+		}
+	}
+}

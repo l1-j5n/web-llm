@@ -1,0 +1,369 @@
+<div class="account">
+	<section class="account__panel account__panel--identity">
+		<header class="account__head">
+			<div class="account__avatar-wrap">
+				<button
+					type="button"
+					class="account__avatar"
+					[class.account__avatar--busy]="photoBusy"
+					[nbSpinner]="photoBusy"
+					nbSpinnerSize="small"
+					[nbPopover]="photoMenuTpl"
+					[nbPopoverTrigger]="photoBusy ? 'noop' : 'click'"
+					nbPopoverPlacement="bottom"
+					[attr.aria-label]="'EMPLOYEES_PAGE.EDIT_EMPLOYEE.PHOTO.MENU_LABEL' | translate"
+				>
+					@if (avatarUrl) {
+						<img
+							class="account__avatar-image"
+							[src]="avatarUrl"
+							[alt]="'EMPLOYEES_PAGE.EDIT_EMPLOYEE.PHOTO.ALT' | translate"
+							(error)="avatarFailed = true"
+						/>
+					} @else {
+						<span class="account__avatar-image account__avatar-image--empty">
+							<nb-icon icon="person-outline"></nb-icon>
+						</span>
+					}
+					<span class="account__avatar-scrim" aria-hidden="true">
+						<nb-icon icon="camera-outline"></nb-icon>
+					</span>
+				</button>
+				<span class="account__avatar-badge" aria-hidden="true">
+					<nb-icon icon="camera-outline"></nb-icon>
+				</span>
+
+				<input
+					#photoInput
+					type="file"
+					class="account__photo-input"
+					tabindex="-1"
+					aria-hidden="true"
+					[accept]="photoAccept"
+					(change)="onPhotoPicked($event)"
+				/>
+			</div>
+
+			<ng-template #photoMenuTpl>
+				<ul class="photo-menu">
+					@if (hasPhoto) {
+						<li>
+							<button type="button" class="photo-menu__item" (click)="viewPhoto()">
+								<nb-icon icon="eye-outline"></nb-icon>
+								{{ 'EMPLOYEES_PAGE.EDIT_EMPLOYEE.PHOTO.VIEW' | translate }}
+							</button>
+						</li>
+					}
+					<li>
+						<button type="button" class="photo-menu__item" (click)="chooseAvatar()">
+							<nb-icon icon="smiling-face-outline"></nb-icon>
+							{{ 'EMPLOYEES_PAGE.EDIT_EMPLOYEE.PHOTO.CHOOSE_AVATAR' | translate }}
+						</button>
+					</li>
+					<li>
+						<button type="button" class="photo-menu__item" (click)="choosePhoto()">
+							<nb-icon icon="camera-outline"></nb-icon>
+							{{ 'EMPLOYEES_PAGE.EDIT_EMPLOYEE.PHOTO.UPLOAD' | translate }}
+						</button>
+					</li>
+					@if (hasPhoto) {
+						<li>
+							<button
+								type="button"
+								class="photo-menu__item photo-menu__item--danger"
+								(click)="removePhoto()"
+							>
+								<nb-icon icon="trash-2-outline"></nb-icon>
+								{{ 'EMPLOYEES_PAGE.EDIT_EMPLOYEE.PHOTO.REMOVE' | translate }}
+							</button>
+						</li>
+					}
+				</ul>
+			</ng-template>
+
+			<ng-template #photoViewer let-ref="dialogRef">
+				<nb-card class="photo-viewer">
+					<nb-card-header class="photo-viewer__header">
+						<span class="photo-viewer__name">{{ selectedEmployee?.user?.name }}</span>
+						<button
+							type="button"
+							class="photo-viewer__close"
+							[attr.aria-label]="'BUTTONS.CLOSE' | translate"
+							(click)="ref.close()"
+						>
+							<nb-icon icon="close-outline"></nb-icon>
+						</button>
+					</nb-card-header>
+					<nb-card-body class="photo-viewer__body">
+						<img
+							class="photo-viewer__image"
+							[src]="avatarUrl"
+							[alt]="'EMPLOYEES_PAGE.EDIT_EMPLOYEE.PHOTO.ALT' | translate"
+						/>
+					</nb-card-body>
+				</nb-card>
+			</ng-template>
+
+			<div class="account__identity">
+				<div class="account__name-row">
+					<span class="account__name">{{ selectedEmployee?.user?.name }}</span>
+				</div>
+
+				@if (selectedEmployee?.organizationPosition?.name; as position) {
+					<div class="account__role">{{ position }}</div>
+				}
+
+				@if (selectedEmployee?.short_description; as blurb) {
+					<p class="account__blurb">{{ blurb }}</p>
+				}
+
+				<div class="account__chips">
+					@switch (workState) {
+						@case ('active') {
+							<span class="account__chip account__chip--success">
+								{{ 'EMPLOYEES_PAGE.ACTIVE' | translate }}
+							</span>
+						}
+						@case ('ended') {
+							<span class="account__chip account__chip--danger">
+								{{ 'EMPLOYEES_PAGE.WORK_ENDED' | translate }}
+							</span>
+						}
+						@case ('not-started') {
+							<span class="account__chip account__chip--warning">
+								{{ 'EMPLOYEES_PAGE.NOT_STARTED' | translate }}
+							</span>
+						}
+					}
+					@if (selectedEmployee?.isVetted) {
+						<span class="account__chip account__chip--success">
+							{{ 'EMPLOYEES_PAGE.EDIT_EMPLOYEE.VETTED' | translate }}
+						</span>
+					}
+					@if (selectedEmployee?.isJobSearchActive) {
+						<span class="account__chip account__chip--info">
+							{{ 'JOBS.JOB_SEARCH' | translate }}
+						</span>
+					}
+				</div>
+			</div>
+		</header>
+
+		<div class="account__photo-actions">
+			<button
+				type="button"
+				class="account__photo-button"
+				[disabled]="photoBusy"
+				(click)="chooseAvatar()"
+			>
+				<nb-icon icon="smiling-face-outline"></nb-icon>
+				<span>{{ 'EMPLOYEES_PAGE.EDIT_EMPLOYEE.PHOTO.CHOOSE_AVATAR' | translate }}</span>
+			</button>
+			<button
+				type="button"
+				class="account__photo-button"
+				[disabled]="photoBusy"
+				(click)="choosePhoto()"
+			>
+				<nb-icon icon="camera-outline"></nb-icon>
+				<span>{{ 'EMPLOYEES_PAGE.EDIT_EMPLOYEE.PHOTO.UPLOAD' | translate }}</span>
+			</button>
+		</div>
+
+		@if (selectedEmployee) {
+			<div class="account__facts">
+				@if (hasEmploymentFacts) {
+					<section class="account__group">
+						<dl class="account__stats">
+							@if (selectedEmployee.employeeLevel; as level) {
+								<div class="account__stat">
+									<dt>{{ 'FORM.LABELS.EMPLOYEE_LEVEL' | translate }}</dt>
+									<dd>{{ level }}</dd>
+								</div>
+							}
+							@if (selectedEmployee.startedWorkOn; as startedOn) {
+								<div class="account__stat">
+									<dt>{{ 'FORM.LABELS.DATE_START' | translate }}</dt>
+									<dd>{{ startedOn | dateFormat }}</dd>
+								</div>
+							}
+							@if (selectedEmployee.endWork; as endedOn) {
+								<div class="account__stat">
+									<dt>{{ 'EMPLOYEES_PAGE.END_WORK' | translate }}</dt>
+									<dd>{{ endedOn | dateFormat }}</dd>
+								</div>
+							}
+						</dl>
+					</section>
+				}
+
+				@if (hasRateFacts) {
+					<section class="account__group">
+						<h6 class="account__group-title">
+							{{ 'EMPLOYEES_PAGE.EDIT_EMPLOYEE.RATES' | translate }}
+						</h6>
+						<dl class="account__stats">
+							@if (selectedEmployee.payPeriod; as payPeriod) {
+								<div class="account__stat">
+									<dt>{{ 'FORM.LABELS.PAY_PERIOD' | translate }}</dt>
+									<dd>{{ payPeriod | replace : '_' : ' ' | titlecase }}</dd>
+								</div>
+							}
+							@if (selectedEmployee.billRateCurrency && selectedEmployee.billRateValue != null) {
+								<div class="account__stat">
+									<dt>{{ 'EMPLOYEES_PAGE.EDIT_EMPLOYEE.RATE' | translate }}</dt>
+									<dd>
+										{{ selectedEmployee.billRateCurrency }}
+										{{ selectedEmployee.billRateValue }} /
+										{{ 'EMPLOYEES_PAGE.EDIT_EMPLOYEE.HR' | translate }}
+									</dd>
+								</div>
+							}
+							@if (selectedEmployee.reWeeklyLimit != null) {
+								<div class="account__stat">
+									<dt>{{ 'FORM.LABELS.RECURRING_WEEKLY_LIMIT' | translate }}</dt>
+									<dd>{{ selectedEmployee.reWeeklyLimit }}</dd>
+								</div>
+							}
+						</dl>
+					</section>
+				}
+
+				<section class="account__group">
+					<dl class="account__stats">
+						<div class="account__stat">
+							<dt>{{ 'SM_TABLE.TIME_TRACKING' | translate }}</dt>
+							<dd>
+								{{
+									(selectedEmployee.isTrackingEnabled
+										? 'EMPLOYEES_PAGE.ENABLED'
+										: 'EMPLOYEES_PAGE.DISABLED'
+									) | translate
+								}}
+							</dd>
+						</div>
+						@if (selectedEmployee.totalWorkHours != null) {
+							<div class="account__stat">
+								<dt>{{ 'EMPLOYEES_PAGE.EDIT_EMPLOYEE.TOTAL_HOURS' | translate }}</dt>
+								<dd>{{ selectedEmployee.totalWorkHours }}</dd>
+							</div>
+						}
+						@if (selectedEmployee.user?.timeFormat; as timeFormat) {
+							<div class="account__stat">
+								<dt>{{ 'FORM.LABELS.TIME_FORMAT' | translate }}</dt>
+								<dd>{{ timeFormat }}</dd>
+							</div>
+						}
+					</dl>
+				</section>
+
+				@if (hasJobFacts) {
+					<section class="account__group">
+						<h6 class="account__group-title">{{ 'MENU.JOBS' | translate }}</h6>
+						<dl class="account__stats">
+							@if (selectedEmployee.jobSuccess != null) {
+								<div class="account__stat">
+									<dt>{{ 'EMPLOYEES_PAGE.EDIT_EMPLOYEE.JOB_SUCCESS' | translate }}</dt>
+									<dd>{{ selectedEmployee.jobSuccess }}%</dd>
+								</div>
+							}
+							@if (selectedEmployee.totalJobs != null) {
+								<div class="account__stat">
+									<dt>{{ 'EMPLOYEES_PAGE.EDIT_EMPLOYEE.TOTAL_JOBS' | translate }}</dt>
+									<dd>{{ selectedEmployee.totalJobs }}</dd>
+								</div>
+							}
+						</dl>
+					</section>
+				}
+			</div>
+		}
+	</section>
+
+	<section class="account__panel account__panel--form">
+		<form class="account__form" [formGroup]="form">
+			<div class="account__fields">
+				<div class="form-group">
+					<label class="label" for="usernameInput">{{ 'FORM.USERNAME' | translate }}</label>
+					<input
+						fullWidth
+						id="usernameInput"
+						type="text"
+						nbInput
+						formControlName="username"
+						placeholder="{{ 'FORM.USERNAME' | translate }}"
+					/>
+				</div>
+
+				<div class="form-group">
+					<label for="emailInput" class="label">{{ 'FORM.EMAIL' | translate }}</label>
+					<input
+						fullWidth
+						id="emailInput"
+						type="email"
+						nbInput
+						formControlName="email"
+						placeholder="{{ 'FORM.EMAIL' | translate }}"
+					/>
+				</div>
+
+				<div class="form-group">
+					<label class="label" for="firstNameInput">{{ 'FORM.LABELS.FIRST_NAME' | translate }}</label>
+					<input
+						fullWidth
+						id="firstNameInput"
+						type="text"
+						nbInput
+						formControlName="firstName"
+						placeholder="{{ 'FORM.PLACEHOLDERS.FIRST_NAME' | translate }}"
+					/>
+				</div>
+
+				<div class="form-group">
+					<label for="lastNameInput" class="label">{{ 'FORM.LABELS.LAST_NAME' | translate }}</label>
+					<input
+						fullWidth
+						id="lastNameInput"
+						type="text"
+						nbInput
+						formControlName="lastName"
+						placeholder="{{ 'FORM.PLACEHOLDERS.LAST_NAME' | translate }}"
+					/>
+				</div>
+
+				<div class="form-group">
+					<label for="preferredLanguage" class="label">
+						{{ 'FORM.LABELS.PREFERRED_LANGUAGE' | translate }}
+					</label>
+					<ngx-language-selector
+						[placeholder]="'FORM.PLACEHOLDERS.PREFERRED_LANGUAGE' | translate"
+						class="d-block"
+						labelForId="preferredLanguage"
+						selectBy="object"
+						[template]="'ng-select'"
+						formControlName="preferredLanguage"
+					>
+					</ngx-language-selector>
+				</div>
+
+				<div class="form-group">
+					<label for="profileLinkInput" class="label">{{ 'FORM.LABELS.PROFILE_LINK' | translate }}</label>
+					<input
+						fullWidth
+						id="profileLinkInput"
+						type="text"
+						nbInput
+						formControlName="profile_link"
+						placeholder="{{ 'FORM.PLACEHOLDERS.PROFILE_LINK' | translate }}"
+					/>
+				</div>
+			</div>
+
+			<footer class="account__actions">
+				<button type="button" [disabled]="form.invalid" (click)="submitForm()" nbButton status="success">
+					{{ 'BUTTONS.SAVE' | translate }}
+				</button>
+			</footer>
+		</form>
+	</section>
+</div>

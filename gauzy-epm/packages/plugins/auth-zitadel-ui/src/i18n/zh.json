@@ -1,0 +1,71 @@
+{
+	"BACK_TO_LOGIN": "返回登录",
+	"ERRORS": {
+		"email_unverified": "你的 Ever ID 电子邮件地址尚未验证。请在 Ever ID 账户中验证，然后重试。",
+		"sign_in_failed": "使用 Ever ID 登录未成功。请重试。",
+		"cancelled": "使用 Ever ID 登录已取消。",
+		"expired": "此步骤已过期。请再次使用 Ever ID 登录。",
+		"reauth_required": "要连接 Ever ID，请再次登录 Ever ID：登录必须是近期的。",
+		"link_failed": "无法将 Ever ID 连接到此账户。",
+		"last_signin_method": "这是登录此账户仅剩的方式，因此无法断开连接。",
+		"wrong_code": "该验证码不正确。请检查电子邮件并重试。",
+		"try_again": "出错了。请重试。",
+		"busy": "此步骤仍在处理中。请稍候片刻，然后重试。"
+	},
+	"HANDOFF": {
+		"TITLE": "使用 Ever ID 登录",
+		"SIGNING_IN": "正在为你登录…",
+		"NO_WORKSPACE": "无法使用此 Ever ID 打开任何工作区。"
+	},
+	"WORKSPACES": {
+		"CHOOSE": "选择工作区：",
+		"NEW_WORKSPACE": "设置你的工作区",
+		"BLOCKED": "这些工作区需要其组织自己的登录方式：",
+		"BLOCKED_REASON": {
+			"COMPANY_SIGN_IN": "为此组织使用你的公司登录方式",
+			"FILTERED": "此登录方式不可用"
+		}
+	},
+	"CONFIRM": {
+		"TITLE": "确认是你本人",
+		"DESCRIPTION": "你的 Ever ID 电子邮件地址与某个现有账户匹配。我们已向该地址发送了一次性验证码；请输入它以将你的 Ever ID 连接到该账户。",
+		"CODE": "一次性验证码",
+		"SUBMIT": "确认",
+		"WRONG_CODE": "该验证码不正确。请检查电子邮件并重试。",
+		"NO_WORKSPACE": "验证码正确，但无法使用此 Ever ID 打开任何工作区。"
+	},
+	"SIGNUP": {
+		"TITLE": "使用此 Ever ID 创建 Gauzy 工作区",
+		"DESCRIPTION": "尚无 Gauzy 账户使用此 Ever ID。你可以立即创建一个；在你确认之前不会创建任何内容。",
+		"EMAIL": "电子邮件",
+		"FIRST_NAME": "名字",
+		"LAST_NAME": "姓氏",
+		"ACCEPT_TERMS": "我接受",
+		"CONFIRM": "使用此 Ever ID 创建 Gauzy 工作区",
+		"CREATE": "创建工作区",
+		"CANCEL": "取消",
+		"RETRY": "重试",
+		"SUBSCRIPTION_REQUIRED": "创建工作区前需要订阅。",
+		"CONTINUE_TO_CHECKOUT": "继续前往结账",
+		"AFTER_CHECKOUT": "在结账时使用 {{ email }}。之后，返回此处并选择 \"使用 Ever ID 登录\" 以完成工作区的创建。"
+	},
+	"SETTINGS": {
+		"MENU": "已连接的身份",
+		"TITLE": "已连接的身份",
+		"NOT_ENABLED": "此服务器未启用使用 Ever ID 登录。",
+		"NONE": "没有 Ever ID 连接到此账户。",
+		"CONNECT": "连接 Ever ID",
+		"DISCONNECT": "断开连接",
+		"DISCONNECTED": "Ever ID 已从此账户断开连接。",
+		"LINKED": "Ever ID 现已连接到此账户。",
+		"LINKED_ON": "已连接",
+		"CONFIRM_TITLE": "连接此 Ever ID？",
+		"CONFIRM_DESCRIPTION": "连接前请核对两个地址：",
+		"EVER_ID_EMAIL": "Ever ID",
+		"ACCOUNT_EMAIL": "此账户",
+		"SIBLINGS": "同一地址在这些工作区中也有账户。勾选需要一并连接的账户；我们会发送一次性验证码以确认。",
+		"CODE_SENT": "我们已向你的电子邮件地址发送了一次性验证码。请输入它以连接所选择的工作区。",
+		"CONFIRM": "连接",
+		"CANCEL": "取消"
+	}
+}

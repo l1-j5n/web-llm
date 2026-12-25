@@ -1,0 +1,186 @@
+{
+	"MENU": "自动化",
+	"TITLE": "自动化",
+	"SUBTITLE": "为你移动任务的规则：当任务发生某事件且条件满足时，操作就会运行。",
+	"UNAVAILABLE": "此安装未启用任务自动化。",
+	"FORBIDDEN": "你无权管理自动化。",
+	"RETRY": "重试",
+	"NEW_BLANK": "新建规则",
+	"FROM_TEMPLATE": "从模板",
+	"REQUIRES_INTEGRATION": "仅在已连接的集成报告已关闭的拉取请求或议题时触发。",
+	"USE_TEMPLATE": "使用",
+	"EDIT_TITLE": "编辑规则",
+	"NEW_TITLE": "新建规则",
+	"EMPTY": "尚无自动化规则。从模板开始或创建一条规则。",
+	"LIST": "自动化规则，按其运行顺序",
+	"ENABLED": "开启",
+	"LAST_RUN": "上次运行",
+	"MOVE_UP": "上移",
+	"MOVE_DOWN": "下移",
+	"EDIT": "编辑",
+	"TEST_AND_HISTORY": "测试与历史",
+	"DELETE": "删除",
+	"CONFIRM_DELETE": "删除该规则及其历史",
+	"CLOSE": "关闭",
+	"SAVED": "已保存“{{ name }}”。",
+	"DELETED": "已删除“{{ name }}”。",
+	"ERRORS": {
+		"LOAD": "无法加载自动化。",
+		"SAVE": "无法保存该规则。",
+		"REORDER": "无法保存新顺序。",
+		"DELETE": "无法删除该规则。",
+		"TEST": "无法运行该测试。",
+		"NAME_REQUIRED": "请为规则命名。",
+		"NAME_TOO_LONG": "名称最多 120 个字符。",
+		"DESCRIPTION_TOO_LONG": "描述最多 2,000 个字符。",
+		"TOO_MANY_CONDITIONS": "一条规则最多有 10 个条件。",
+		"ACTION_REQUIRED": "请至少添加一个操作。",
+		"TOO_MANY_ACTIONS": "一条规则最多有 10 个操作。",
+		"CONDITION_VALUE": "每个条件都需要其值。",
+		"TEXT_TOO_LONG": "标题文本最多 200 个字符。",
+		"TOO_MANY_VALUES": "一个列表最多包含 50 个值。",
+		"ACTION_VALUE": "每个操作都需要其设置的内容。"
+	},
+	"FORM": {
+		"NAME": "名称",
+		"DESCRIPTION": "描述",
+		"PROJECT": "项目",
+		"ANY_PROJECT": "每个项目",
+		"TEAM": "团队",
+		"ANY_TEAM": "每个团队",
+		"ENABLED": "已开启",
+		"WHEN": "当",
+		"TRIGGER": "触发器",
+		"TO_STATUSES": "移动到",
+		"FROM_STATUSES": "从以下移动",
+		"ANY_STATUS": "任意状态",
+		"MERGED_ONLY": "仅已合并的拉取请求",
+		"MERGED_ONLY_HINT": "未经合并而关闭的拉取请求不会运行该规则；重新打开后再合并仍会运行。议题的关闭照旧运行它。",
+		"IF": "如果",
+		"NO_CONDITIONS": "无条件：每次触发器触发时都会运行操作。",
+		"CONDITION": "条件",
+		"TEXT": "文本",
+		"VALUES": "值",
+		"CHOOSE": "选择",
+		"REMOVE": "移除",
+		"ADD_CONDITION": "添加条件",
+		"THEN": "然后",
+		"ACTION": "操作",
+		"STATUS": "状态",
+		"PRIORITY": "优先级",
+		"PEOPLE": "人员",
+		"LABELS": "标签",
+		"MESSAGE": "消息",
+		"MESSAGE_PLACEHOLDER": "可选：通知的文本",
+		"ADD_ACTION": "添加操作",
+		"SAVE": "保存",
+		"CANCEL": "取消"
+	},
+	"TRIGGERS": {
+		"TASK_CREATED": "创建了任务",
+		"STATUS_CHANGED": "状态发生变化",
+		"TASK_ASSIGNED": "有人被指派",
+		"ALL_SUBTASKS_DONE": "所有子任务都已完成",
+		"SUBTASK_REOPENED": "子任务被重新打开",
+		"DUE_DATE_PASSED": "截止日期已过",
+		"LINK_CLOSED": "已链接的拉取请求或议题关闭"
+	},
+	"TRIGGER_HINTS": {
+		"TASK_CREATED": "对每个新任务运行。",
+		"STATUS_CHANGED": "当任务移动到另一状态时运行；可选择状态以缩小范围。",
+		"TASK_ASSIGNED": "当有人被添加为现有任务的负责人时运行。",
+		"ALL_SUBTASKS_DONE": "当父任务的最后一个未完成子任务完成时，对父任务运行。",
+		"SUBTASK_REOPENED": "当父任务的某个已完成子任务被重新打开时，对父任务运行。",
+		"DUE_DATE_PASSED": "每 15 分钟检查一次；每个任务及截止日期运行一次。",
+		"LINK_CLOSED": "当集成报告与任务链接的拉取请求或议题关闭时运行。"
+	},
+	"CONDITIONS": {
+		"STATUS_IS": "状态是",
+		"STATUS_IS_NOT": "状态不是",
+		"STATUS_CATEGORY_IS": "状态类别是",
+		"IS_OPEN": "任务处于打开状态",
+		"IS_DONE": "任务已完成",
+		"PRIORITY_IS": "优先级是",
+		"HAS_LABEL": "有某个标签",
+		"NOT_HAS_LABEL": "没有任何这些标签",
+		"IS_ASSIGNED": "任务已指派",
+		"IS_UNASSIGNED": "任务未指派",
+		"ASSIGNEE_IS": "负责人是",
+		"IS_SUBTASK": "任务是子任务",
+		"IS_NOT_SUBTASK": "任务不是子任务",
+		"TITLE_CONTAINS": "标题包含"
+	},
+	"ACTIONS": {
+		"SET_STATUS": "设置状态",
+		"SET_PRIORITY": "设置优先级",
+		"ADD_ASSIGNEES": "添加负责人",
+		"SET_ASSIGNEES": "替换负责人",
+		"ADD_LABELS": "添加标签",
+		"REMOVE_LABELS": "移除标签",
+		"NOTIFY_ASSIGNEES": "通知负责人"
+	},
+	"CATEGORIES": {
+		"todo": "第一个待办状态",
+		"in_progress": "第一个进行中状态",
+		"done": "第一个已完成状态"
+	},
+	"OUTCOMES": {
+		"RUNNING": "运行中",
+		"APPLIED": "已应用",
+		"PARTIAL": "部分应用",
+		"NO_CHANGE": "无需更改",
+		"CONDITIONS_NOT_MET": "条件未满足",
+		"LOOP_GUARD": "被循环防护跳过",
+		"RATE_LIMITED": "已达速率限制",
+		"FAILED": "失败"
+	},
+	"TEST": {
+		"TITLE": "在任务上测试",
+		"HINT": "查看该规则会对某个任务做什么。不会更改任何内容。",
+		"FILTER": "筛选任务",
+		"CHOOSE_TASK": "选择一个任务",
+		"RUN": "测试",
+		"TRIGGER": "触发器",
+		"ON_EVENT": "在发生时决定",
+		"APPLIES": "适用",
+		"DOES_NOT_APPLY": "不适用",
+		"CONDITIONS": "条件",
+		"CHANGES": "更改",
+		"OUTCOME": "一次运行会记录"
+	},
+	"HISTORY": {
+		"TITLE": "最近运行",
+		"ERROR": "无法加载运行记录。",
+		"EMPTY": "该规则尚未运行。",
+		"WHEN": "时间",
+		"TASK": "任务",
+		"OUTCOME": "结果",
+		"DETAILS": "详情"
+	},
+	"TEMPLATES": {
+		"close-parent-when-subtasks-done": {
+			"NAME": "当所有子任务完成时关闭父任务",
+			"DESCRIPTION": "当任务的最后一个未完成子任务完成时，该任务移动到其项目的第一个已完成状态。"
+		},
+		"reopen-parent-when-subtask-reopens": {
+			"NAME": "当子任务重新打开时重新打开父任务",
+			"DESCRIPTION": "当已完成任务的某个已完成子任务被重新打开时，该任务移动到其项目的第一个进行中状态。"
+		},
+		"status-sets-fields": {
+			"NAME": "当状态变化时，设置负责人、标签或优先级",
+			"DESCRIPTION": "当任务移动到你选择的状态时，设置其优先级、添加标签或指派人员。"
+		},
+		"assigned-moves-in-progress": {
+			"NAME": "当任务被指派时，将其移动到进行中",
+			"DESCRIPTION": "当有人被添加为待办任务的负责人时，该任务移动到其项目的第一个进行中状态。"
+		},
+		"due-date-notify-assignees": {
+			"NAME": "当截止日期已过时，通知负责人",
+			"DESCRIPTION": "当未完成任务的截止日期已过时，每位负责人会在收件箱中收到一条通知。"
+		},
+		"link-closed-sets-status": {
+			"NAME": "当已链接的拉取请求或议题关闭时，设置状态",
+			"DESCRIPTION": "当集成报告与未完成任务链接的拉取请求或议题关闭时，该任务移动到其项目的第一个已完成状态。"
+		}
+	}
+}

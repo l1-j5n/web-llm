@@ -1,0 +1,53 @@
+{
+	"MENU": "匿名使用统计",
+	"TITLE": "匿名使用统计",
+	"INTRO": "当匿名使用统计开启时，此安装每天向 Ever Platform 发送一次匿名报告：版本、已开启的模块、租户、用户、员工和项目的数量，以及按货币统计的每月总计。绝不包含姓名、电子邮件地址、公司、地址或单条记录金额（在小型安装中，某月的总计可能等于单张发票）。报告经过签名，并遵循已发布的架构。",
+	"SCHEMA_LINK": "阅读已发布的架构",
+	"MANAGED": "由实例运营者管理",
+	"MANAGED_DESCRIPTION": "报告涵盖整个安装，因此只有运营此安装的人才能在此查看或更改它。它仅包含计数和总计，如已发布的架构所述。",
+	"MANAGED_OPERATORS": "如果你运营此安装：将你的用户 id 列入 EVER_OPERATOR_USER_IDS（或者，对于首个租户的账户，将其地址列入 EVER_OPERATOR_EMAILS）即可在此管理统计，或设置 EVER_STATS_ENABLED=false 将其关闭。",
+	"ERROR": "无法加载设置。请重试。",
+	"ENABLED": "发送匿名使用统计",
+	"STATE": {
+		"ON": "开",
+		"OFF": "关（已在此页面关闭）"
+	},
+	"REASON": {
+		"config": "未发送任何内容：EVER_STATS_API_URL 被设置为一个无法使用的地址（它必须是 https，或指向 localhost、私有地址或容器名称的纯 http，且不含凭据、查询或片段）。请更正并重启 API。",
+		"key_unreadable": "未发送任何内容：无法使用当前 ENCRYPTION_KEY 或 JWT_SECRET 读取统计 key（自存储以来它们已更改）。请使用下方的 \"重置实例身份\" 生成新的 key。"
+	},
+	"NEXT_SEND": "下次报告",
+	"LAST_ATTEMPT": "上次尝试",
+	"INSTALL_SOURCE": "安装类型",
+	"COUNTRY": "国家/地区",
+	"COUNTRY_UNDECLARED": "未声明",
+	"DESTINATION": "发送至",
+	"KEY_WARNING": {
+		"encryption_key_unset": "统计 key 使用 JWT_SECRET 加密存储。请设置 ENCRYPTION_KEY 以使用其专属 key 保护它；下次启动时会重新以其加密存储。",
+		"jwt_secret_default": "统计 key 使用 Gauzy 仓库中公开的 JWT_SECRET 加密存储。请设置 ENCRYPTION_KEY（以及一个唯一的 JWT_SECRET）；下次启动时会重新以其加密存储。",
+		"no_secret": "统计 key 使用公开源代码中的固定值加密存储，因为存储时既未设置 ENCRYPTION_KEY 也未设置 JWT_SECRET（DEMO=true、ALLOW_INSECURE_JWT_SECRET=true 或开发环境）。请设置 ENCRYPTION_KEY：下次启动时会重新以其加密存储。"
+	},
+	"WHAT_IS_SENT": "发送的内容",
+	"WHAT_IS_SENT_DESCRIPTION": "按当前方式构建的报告。查看时不会存储或发送任何内容。",
+	"SHOW_PREVIEW": "显示报告",
+	"LAST_PAYLOAD": "上次载荷",
+	"LAST_PAYLOAD_DESCRIPTION": "上次签名并发送的确切字节。它们以便于阅读的格式显示；\"显示确切字节\" 会按签名时的原样显示。",
+	"SHOW_RAW": "显示确切字节",
+	"SHOW_FORMATTED": "显示格式化内容",
+	"NO_LAST_PAYLOAD": "尚未发送任何报告。",
+	"BYTES": "字节",
+	"HTTP_STATUS": "HTTP 状态",
+	"SENT_AT": "发送时间",
+	"SEND_NOW": "立即发送",
+	"SENT": "报告已发送。",
+	"SEND_FAILED": "报告未被接受。下方上次尝试说明了原因。",
+	"SEND_SKIPPED": "未发送任何内容。",
+	"SEND_TOO_SOON": "\"立即发送\" 每 10 分钟只能使用一次。",
+	"RESET": "重置实例身份",
+	"RESET_CONFIRM_TITLE": "重置此安装的身份？",
+	"RESET_CONFIRM_TEXT": "此安装将获得新的匿名 id 和新的统计 key。Ever Platform 将从下次报告起将其计为新安装，早前的报告将无法再与其关联。其他一切不变：Ever Platform 连接（如有）保持原样。",
+	"RESET_CONFIRM": "重置",
+	"RESET_DONE": "身份已重置。",
+	"CANCEL": "取消",
+	"DISABLE_BY_ENV": "要完全移除此模块，请设置 EVER_STATS_ENABLED=false 并重启 API。"
+}

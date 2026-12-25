@@ -1,0 +1,291 @@
+{
+	"TITLE": "Ever Platform",
+	"MENU": "Ever Platform",
+	"UNAVAILABLE": "此安装未启用 Ever Platform 连接。运维人员可通过 EVER_CONNECT_ENABLED=true 启用；在此之前不会向 Ever Platform 发送任何内容。",
+	"ERROR": "无法加载 Ever Platform 设置。请重试。",
+	"CANCEL": "取消",
+	"TABS": {
+		"CONNECTION": "连接",
+		"LINK": "组织链接",
+		"INTEGRATIONS": "集成与数据",
+		"ENTITLEMENTS": "权益",
+		"AUDIT": "审计"
+	},
+	"CONNECTION": {
+		"EVER_CLOUD": "由 Ever Cloud 运营。此安装的连接由 Ever 管理。",
+		"EVER_CLOUD_OPERATOR": "由 Ever Cloud 运营。你代表 Ever 管理此安装的连接：你在此所做的更改会应用于此安装的每个组织。",
+		"LINKS": "已链接的组织（{{ count }}）",
+		"LINKS_MORE": "已列出 {{ count }} 个中的最近 {{ shown }} 个。",
+		"NO_LINKS": "此安装尚无已链接的组织。",
+		"KEY_MATERIAL": "连接前请在 API 上设置 ENCRYPTION_KEY（或一个强且唯一的 JWT_SECRET）：连接密钥和连接文档将用它加密存储。",
+		"NOTICE": "连接会向 Ever Platform 发送：产品（Ever Gauzy）及其版本、安装方式（EVER_INSTALL_SOURCE）、此 API 是否也为 Ever Teams 提供服务、此安装为连接生成的密钥的公开部分、此 Web 应用的地址以便 app.ever.co 能将你送回此处（仅 HTTPS；Ever Platform 仅保留其指纹），以及（如果你选择）此组织及其租户的 ID 以便立即链接。不会发送此安装 API 的地址、名称或电子邮件地址。请粘贴你在 app.ever.co 中创建的连接代码。",
+		"SECRET_SHORT": "保护此连接密钥的机密（ENCRYPTION_KEY 或 JWT_SECRET）短于 32 个字符。请使用长且随机的值。",
+		"KEY_UNREADABLE": "自 ENCRYPTION_KEY 或 JWT_SECRET 更改后，无法读取此安装的连接密钥，因此无法发送任何内容。请断开连接，然后使用新的连接代码重新连接。",
+		"RETURN_UNUSABLE": "此 Web 应用的地址（CLIENT_BASE_URL）在非本机环境使用明文 http，因此不会被发送：在 app.ever.co 中同意后，请自行返回此页面。",
+		"ROTATE_KEY": "替换密钥",
+		"LINK_ORGANIZATION": "也链接此组织",
+		"CONNECT": "连接此安装",
+		"STATE": "状态",
+		"CONNECTED": "已连接，链接到 ever.co/{{ handle }}",
+		"PENDING": "等待在 app.ever.co 中批准",
+		"CHECK": "再次检查",
+		"REVOKED": "Ever Platform 已撤销此安装的连接。请在 app.ever.co 中创建新的连接代码以重新连接。",
+		"KEY": "密钥指纹",
+		"LAST_SEEN": "最近一次心跳",
+		"FEED": "事件源",
+		"LAST_ERROR": "最近一次错误",
+		"LINK_STATUS": {
+			"linked": "已链接",
+			"suspended": "已暂停",
+			"orphaned": "已在 app.ever.co 中结束"
+		}
+	},
+	"ADDRESS": {
+		"TITLE": "安装地址",
+		"DESCRIPTION": "输入此安装的公共 https 地址以报告给 Ever Platform。不会从此服务器读取任何内容：只发送你输入的地址。",
+		"REPORTED": "已报告给 Ever Platform：{{ url }}",
+		"REPORT": "报告地址",
+		"WITHDRAW": "撤回",
+		"OFF": "要报告此安装的地址，请在 app.ever.co 中启用 \"安装地址\"（集成与数据），然后在此处接受它。"
+	},
+	"APPROVALS": {
+		"TITLE": "请求的批准",
+		"REQUESTED_BY": "ever.co/{{ handle }} 请求批准",
+		"ACCEPT": "接受",
+		"DECLINE": "拒绝",
+		"ACCEPT_CONFIRM": "接受将开始为整个安装迁移：",
+		"DECLINE_CONFIRM": "拒绝将撤回同意。不会发送任何内容。"
+	},
+	"POLICY": {
+		"TITLE": "实例策略",
+		"DESCRIPTION": "被拒绝的集成会对此安装的每个组织关闭，任何管理员都无法启用它。",
+		"ALLOWED": "允许",
+		"DENIED": "已拒绝",
+		"DENIED_BY_ENV": "由 EVER_CONNECT_INTEGRATIONS_DENY 拒绝"
+	},
+	"DISCONNECT": {
+		"TITLE": "断开连接",
+		"EFFECTS": "断开连接会停止所有集成，移除组织链接和权益文档，并停止心跳和事件源。在可以联系到 Ever Platform 时会通知它。匿名使用统计不受影响。",
+		"CONFIRM": "断开此安装的连接"
+	},
+	"LINK": {
+		"DESCRIPTION": "将此组织链接到一个 Ever 组织：粘贴在 app.ever.co 中创建的链接代码。Ever Platform 随后会获知此组织及其租户的 ID 以及产品名称。",
+		"NOT_CONNECTED": "此安装尚未连接到 Ever Platform。",
+		"LINK": "链接此组织",
+		"LINKED": "已链接到 ever.co/{{ handle }}",
+		"REMOVE": "移除链接"
+	},
+	"INTEGRATIONS": {
+		"DESCRIPTION": "在已链接 Ever 组织的所有者或管理员于 app.ever.co 中启用集成之前，集成不会有任何动作。你可以随时在此禁用任何集成；它会立即停止，即使无法联系到 Ever Platform。",
+		"ENABLE": "在 app.ever.co 中启用…",
+		"DISABLE": "禁用",
+		"SHOW_SCOPE": "显示范围",
+		"REVOKED_AT": "已于 {{ date }} 在 app.ever.co 中撤销",
+		"CONSENTED_AT": "已于 {{ date }} 在 app.ever.co 中启用",
+		"WAITING_OPERATOR": "等待实例运维人员",
+		"OPERATOR_ONLY": "此集成代表整个安装运作：仅其运维人员可管理它。"
+	},
+	"LOOKUP": {
+		"BUTTON": "在 Ever Platform 上检查",
+		"TITLE": "在 Ever Platform 上检查此联系人",
+		"WHAT_IS_SENT": "只有你输入内容的加盐哈希会离开此安装：值本身绝不会离开，Ever Platform 也不保留其中任何内容。只能找到选择可被发现的组织。不会向联系人写回任何内容。",
+		"EMAIL": "电子邮件",
+		"VAT": "增值税号",
+		"VAT_SUGGESTED": "根据联系人的税务信息建议。发送前请核对。",
+		"REGISTRATION": "注册号",
+		"COUNTRY": "国家（两个字母）",
+		"CHECK": "检查",
+		"KIND": {
+			"vat": "增值税号",
+			"registration": "注册号",
+			"email": "电子邮件"
+		},
+		"NONE": "未找到可发现的组织",
+		"OFFERS": "提供：",
+		"FEATURE": {
+			"pay": "支付",
+			"invoice_exchange": "发票交换",
+			"listings": "列表"
+		},
+		"CANNOT_BE_CHECKED": {
+			"empty": "无法检查：没有可检查的内容。",
+			"no_country": "无法检查：请添加国家（两个字母）或号码的国家前缀。",
+			"no_at_sign": "无法检查：这不是电子邮件地址。",
+			"bad_domain": "无法检查：此电子邮件地址的域名无效。"
+		},
+		"ERRORS": {
+			"rate_limited": "检查过于频繁。请在 {{ seconds }} 秒后重试。",
+			"integration_disabled": "此组织未启用 在 Ever Platform 上检查联系人。",
+			"entitlement_required": "此组织在 Ever Platform 上未包含联系人检查。",
+			"generic": "检查失败。请稍后重试。"
+		},
+		"AUTO_CHECK": "打开联系人时自动检查",
+		"AUTO_CHECK_HINT": "默认关闭。开启后，每次打开联系人时都会检查其电子邮件（答案最多保留一天）。它属于在 app.ever.co 中启用的内容的一部分。",
+		"AUTO_CHECK_FAILED": "无法保存该设置。请重试。"
+	},
+	"STATE": {
+		"available": "可用",
+		"enabled": "已启用",
+		"disabled": "已禁用",
+		"denied_by_policy": "被策略拒绝",
+		"revoked_remote": "已在 app.ever.co 中撤销",
+		"coming_soon": "即将推出",
+		"pending_operator": "等待运维人员",
+		"not_linked": "请先链接此组织"
+	},
+	"SCOPE": {
+		"FIELD": "离开此安装的内容",
+		"FORM": "形式",
+		"WHEN": "频率",
+		"PURPOSE": "目的",
+		"RETENTION": "Ever Platform 保留的内容"
+	},
+	"ENTITLEMENTS": {
+		"ORGANIZATION": "此组织",
+		"INSTALLATION": "此安装",
+		"STATUS": {
+			"valid": "有效",
+			"stale": "最近无法刷新",
+			"paused": "已过期"
+		},
+		"PLAN": "套餐",
+		"FEATURES": "功能",
+		"EXPIRES": "有效期至",
+		"NONE": "尚无权益文档。",
+		"REFRESH": "刷新",
+		"LICENCE_ACTIVE": "许可证 {{ id }} 已激活",
+		"GRACE": "自 {{ date }} 起无法刷新权益。宽限期内 Ever Platform 功能会继续正常工作。",
+		"PAUSED": "Ever Platform 功能已暂停。请重新连接到 Ever Platform。",
+		"IMPORT": "导入文件"
+	},
+	"AUDIT": {
+		"MORE": "显示更多"
+	},
+	"NOTICES": {
+		"CONNECTED": "此安装已连接到 Ever Platform。",
+		"PENDING": "已连接，等待在 app.ever.co 中批准。",
+		"STILL_PENDING": "仍在等待在 app.ever.co 中批准。",
+		"DISCONNECTED": "此安装已与 Ever Platform 断开连接。",
+		"ACCEPTED": "已接受：该集成已启用。",
+		"DECLINED": "已拒绝：不会发送任何内容。",
+		"LINKED": "此组织已链接。",
+		"UNLINKED": "链接已移除。",
+		"CONSENT_OPENED": "app.ever.co 已在新标签页中打开。请之后重新打开此页面以查看结果。",
+		"DISABLED": "已禁用。",
+		"DISABLED_OFFLINE": "已在此处禁用。Ever Platform 尚未处理；在其处理之前会继续收到通知。",
+		"KEY_ROTATED": "连接密钥已替换。",
+		"ADDRESS_REPORTED": "地址已报告给 Ever Platform。",
+		"ADDRESS_WITHDRAWN": "地址已从 Ever Platform 撤回。",
+		"ENTITLEMENT_IMPORTED": "权益文档 #{{ seq }} 已导入。",
+		"ENTITLEMENT_UNCHANGED": "此权益文档（#{{ seq }}）已是当前版本。"
+	},
+	"ERRORS": {
+		"key_material_missing": "请先在 API 上设置 ENCRYPTION_KEY（或一个强且唯一的 JWT_SECRET）。未发送任何内容。",
+		"key_unreadable": "自 ENCRYPTION_KEY 或 JWT_SECRET 更改后无法读取连接密钥。请断开连接，然后使用新代码重新连接。",
+		"consent_url_invalid": "Ever Platform 返回了无法打开的链接。未打开任何内容。",
+		"redeem_unverifiable": "无法验证 Ever Platform 的应答。安装未连接。",
+		"rotation_not_installed": "无法安装新密钥。请重试。",
+		"code_invalid": "此代码无效。请在 app.ever.co 中创建一个新代码。",
+		"product_mismatch": "此代码是为另一产品创建的。",
+		"already_connected": "此安装已连接。",
+		"already_linked": "此组织已链接。",
+		"not_connected": "此安装未连接到 Ever Platform。",
+		"denied_by_policy": "此安装的运维人员不允许此集成。",
+		"not_available": "此集成尚不可用。",
+		"consent_required": "请先在 app.ever.co 中启用此项，然后在此处接受它。",
+		"consent_changed": "\"安装地址\" 或连接在此期间发生了变化。未保留任何内容：请检查页面并重新报告地址。",
+		"url_invalid": "请使用带主机名（非 IP 地址）的 https 地址，不含查询参数或片段，且不超过 255 个字符。",
+		"keys_unverifiable": "无法为此地址验证 Ever Platform 的密钥。未发送任何内容。",
+		"entitlement_unverifiable": "无法验证 Ever Platform 的权益文档。安装未连接。",
+		"platform_unreachable": "无法联系到 Ever Platform。请稍后重试。",
+		"rate_limited": "请求过于频繁。请稍后重试。",
+		"generic": "请求失败（{{ code }}）。",
+		"entitlement_invalid": "权益文档被拒绝：它未指明此安装、它比当前版本更旧，或它无法验证。"
+	},
+	"PROVISION": {
+		"TITLE": "创建你的 Ever Gauzy 工作区",
+		"LOADING": "加载中…",
+		"LEAD": "创建你的 Ever Gauzy 工作区 {{ name }}，链接到 ever.co/{{ handle }}。",
+		"ALREADY_CREATED": "此工作区已创建。确认以打开它。",
+		"WILL_CREATE": "其中包括：",
+		"ITEMS": {
+			"WORKSPACE": "工作区 {{ name }}",
+			"ORGANIZATION": "组织 {{ name }}",
+			"ADMIN_ACCOUNT": "你的管理员账户，使用你的 Ever ID 登录",
+			"EMPLOYEE": "你的员工记录",
+			"TEAM": "一个用于 Ever Teams 的团队"
+		},
+		"EMAIL": "电子邮件（来自你的 Ever ID）",
+		"FIRST_NAME": "名",
+		"LAST_NAME": "姓",
+		"TERMS": "我接受",
+		"TERMS_LINK": "服务条款",
+		"CREATE": "创建",
+		"CANCEL": "返回 Ever",
+		"RETRY": "重试",
+		"CREATED": "你的工作区 {{ name }} 已创建。",
+		"EXISTS": "你的工作区 {{ name }} 已就绪。",
+		"SIGNING_IN": "正在为你登录…",
+		"OPEN": "打开 Ever Gauzy",
+		"BACK_TO_EVER": "返回 Ever",
+		"ERRORS": {
+			"identity_mismatch": "已登录的 Ever ID 与启动此操作的 Ever ID 不同。请退出后重试。",
+			"intent_expired": "此请求已过期。请从 Ever 重新开始。",
+			"intent_invalid": "此链接无效。请从 Ever 重新开始。",
+			"sign_in_required": "你的登录已过期。请从 Ever 重新开始。",
+			"intent_replayed": "此请求已被使用。请从 Ever 重新开始。",
+			"organization_already_linked": "你的 Ever 组织已有一个 Ever Gauzy 工作区。",
+			"validation_failed": "你的 Ever 套餐尚不包含此项。请返回 Ever 选择套餐。",
+			"provisioning_in_progress": "你的工作区正在创建中。请稍后重试。",
+			"rate_limited": "尝试次数过多。请等待一分钟，然后重试。",
+			"not_found": "此安装不提供从 Ever 创建工作区的功能。",
+			"provisioning_failed": "无法创建工作区。请重试。",
+			"generic": "出了点问题。请重试。",
+			"terms_required": "请接受下方文档以创建工作区。"
+		},
+		"SIGN_IN_ELSEWHERE": "你的工作区已就绪。请使用 Ever ID 登录以打开它。"
+	},
+	"LICENCE": {
+		"TITLE": "许可证",
+		"CONNECTION": "Ever Platform",
+		"CONNECTED": "已连接",
+		"NOT_CONNECTED": "未连接",
+		"LICENCE": "许可证",
+		"NONE": "无（AGPL 下免费）",
+		"NOT_KNOWN": "AGPL 下免费。你购买的许可证会在此安装连接后显示在此处。",
+		"PLAN": "套餐 {{ plan }}",
+		"STATUS": {
+			"grace": "最近无法刷新",
+			"expired": "已过期"
+		},
+		"MEMBERS_LABEL": "成员",
+		"MEMBERS_OF": "{{ covered }} 名成员中的 {{ used }} 名",
+		"MEMBERS": "{{ used }} 名成员",
+		"MEMBERS_ONE": "1 名成员",
+		"COUNTED": "活跃员工：{{ employees }}，活跃智能体：{{ agents }}",
+		"CONNECT": "连接到 Ever Platform",
+		"ADD_MEMBERS": "添加成员",
+		"SEE_LICENCES": "查看许可证",
+		"HINT_CONNECT": "要连接，请在 app.ever.co 中创建连接代码，并将其粘贴到下方的 连接 选项卡中。",
+		"OPTIONAL": "连接和许可证都是可选的。没有它们，所有功能对任意数量的成员都可用。"
+	},
+	"MEMBERS_NOTICE": {
+		"OVER": "你有 {{ members }} 名成员。你的许可证涵盖 {{ covered }} 名。再添加 {{ extra }} 名成员：每位成员每月 ${{ price }}。",
+		"OVER_ONE": "你有 {{ members }} 名成员。你的许可证涵盖 {{ covered }} 名。再添加 1 名成员：每月 ${{ price }}。",
+		"NO_LICENCE": "你有 {{ members }} 名成员。AGPL 下免费。要将其用于你的业务？许可证涵盖 {{ covered }} 名成员，每增加一名成员每月 ${{ price }}。",
+		"DISMISS": "忽略"
+	},
+	"CONNECT_CARD": {
+		"TITLE": "连接到 Ever Platform",
+		"OPTIONAL": "可选",
+		"LEAD": "你可以现在或以后随时连接此安装。没有它一切都能正常工作。",
+		"BENEFIT_ORGANIZATIONS": "与其他组织协作",
+		"BENEFIT_PROFILE": "公开个人资料和句柄",
+		"BENEFIT_CREDITS": "免费额度",
+		"BENEFIT_EVER_ID": "使用 Ever ID 登录",
+		"BENEFIT_LICENCES": "许可证和成员集中管理",
+		"CONNECT": "连接",
+		"NOT_NOW": "暂不",
+		"OPENED": "app.ever.co 已在新标签页中打开。请在那里创建连接代码，然后将其粘贴到 集成 > Ever Platform 下。"
+	}
+}

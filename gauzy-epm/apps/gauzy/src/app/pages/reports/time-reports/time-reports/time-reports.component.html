@@ -1,0 +1,60 @@
+<nb-card [nbSpinner]="loading" nbSpinnerStatus="primary" nbSpinnerSize="large" class="card-scroll">
+  <nb-card-header>
+    <div class="report-head-row">
+      <h4 class="report-head-title">
+        <ngx-header-title>
+          {{ 'REPORT_PAGE.TIME_AND_ACTIVITY_REPORT' | translate }}
+        </ngx-header-title>
+      </h4>
+      <button
+        nbButton
+        appearance="ghost"
+        status="basic"
+        size="tiny"
+        class="export-csv-button"
+        [disabled]="!canExport"
+        (click)="exportToCsv()"
+      >
+        <nb-icon icon="download-outline"></nb-icon>
+        {{ 'BUTTONS.EXPORT_TO_CSV' | translate }}
+      </button>
+    </div>
+    <div class="row">
+      <div class="col-auto ml-auto">
+        <ngx-gauzy-filters
+          [filters]="filters"
+          [saveFilters]="(datePickerConfig$ | async).isSaveDatePicker"
+          (filtersChange)="filtersChange($event)"
+        ></ngx-gauzy-filters>
+      </div>
+    </div>
+  </nb-card-header>
+  <nb-card-body class="report-body">
+    <div class="report-container">
+      <div class="daily-statistics">
+        <ga-daily-statistics [filters]="filters"></ga-daily-statistics>
+      </div>
+      <div class="daily-time-report">
+        <nb-card>
+          @if (organization) {
+            <nb-card-body class="chart">
+              <ga-time-activity-chart
+                [days]="chartDays"
+                [daySeconds]="chartSeconds"
+                [loading]="loading"
+                [standardWorkHours]="$safeNavigationMigration(organization?.standardWorkHoursPerDay)"
+              ></ga-time-activity-chart>
+            </nb-card-body>
+          }
+        </nb-card>
+      </div>
+      <ga-daily-grid
+        [filters]="filters"
+        [showDetails]="true"
+        [linkItems]="true"
+        (openDetails)="openDetails($event)"
+        (reportLoaded)="onReportLoaded($event)"
+      ></ga-daily-grid>
+    </div>
+  </nb-card-body>
+</nb-card>
