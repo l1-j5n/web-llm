@@ -1,0 +1,252 @@
+:root {
+  --bg: #201e1a;
+  --panel: #f0ebe1;
+  --panel-edge: #cbbfa8;
+  --ink: #2a2722;
+  --ink-muted: #6f685c;
+  --accent: #e1a33c;
+  --accent-ink: #3a2c10;
+  --ok: #3fbf7f;
+  --hud: #26241f;
+  --hud-edge: #403c34;
+  --hud-text: #efe9dd;
+  --hud-muted: #a49b8a;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  height: 100%;
+}
+
+body {
+  background: var(--bg);
+  color: var(--hud-text);
+  font-family: "PingFang SC", "SF Pro Text", system-ui, -apple-system, "Segoe UI",
+    Roboto, sans-serif;
+  overflow: hidden;
+}
+
+#app {
+  position: relative;
+  width: 100vw;
+  height: 100vh;
+}
+
+#game {
+  position: absolute;
+  inset: 0;
+}
+
+#game canvas {
+  display: block;
+}
+
+/* ---- top HUD ------------------------------------------------------------ */
+.hud {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 64px;
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  padding: 0 24px;
+  background: linear-gradient(180deg, rgba(38, 36, 31, 0.94), rgba(38, 36, 31, 0.72));
+  border-bottom: 1px solid var(--hud-edge);
+  pointer-events: none;
+  z-index: 5;
+}
+
+.hud-left {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  flex: none;
+}
+
+.mark {
+  width: 12px;
+  height: 12px;
+  border-radius: 3px;
+  background: var(--accent);
+  align-self: center;
+}
+
+.name {
+  font-size: 16px;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+}
+
+.sub {
+  font-size: 12px;
+  color: var(--hud-muted);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.hud-mid {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex: 1;
+  min-width: 0;
+}
+
+.bar {
+  position: relative;
+  flex: 1;
+  max-width: 520px;
+  height: 10px;
+  border-radius: 999px;
+  background: #17150f;
+  border: 1px solid var(--hud-edge);
+  overflow: hidden;
+}
+
+.fill {
+  height: 100%;
+  width: 0%;
+  border-radius: 999px;
+  background: linear-gradient(90deg, var(--accent), #f2c46a);
+  transition: width 180ms ease;
+}
+
+.count {
+  font-variant-numeric: tabular-nums;
+  font-size: 13px;
+  color: var(--hud-muted);
+  flex: none;
+}
+
+.hud-right {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  flex: none;
+  pointer-events: auto;
+}
+
+.timer {
+  font-variant-numeric: tabular-nums;
+  font-size: 18px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+}
+
+.btn {
+  pointer-events: auto;
+  border: 1px solid var(--hud-edge);
+  background: #312e28;
+  color: var(--hud-text);
+  font: inherit;
+  font-size: 13px;
+  padding: 8px 14px;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: background 140ms ease, border-color 140ms ease;
+}
+
+.btn:hover {
+  background: #3b3730;
+  border-color: #554f45;
+}
+
+.btn.primary {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--accent-ink);
+  font-weight: 600;
+}
+
+.btn.primary:hover {
+  background: #f2b95a;
+}
+
+/* ---- intro hint --------------------------------------------------------- */
+.hint {
+  position: absolute;
+  left: 50%;
+  bottom: 18px;
+  transform: translateX(-50%);
+  font-size: 13px;
+  color: var(--hud-muted);
+  background: rgba(38, 36, 31, 0.86);
+  border: 1px solid var(--hud-edge);
+  padding: 8px 16px;
+  border-radius: 999px;
+  z-index: 5;
+  transition: opacity 400ms ease;
+}
+
+.hint.gone {
+  opacity: 0;
+}
+
+/* ---- win overlay -------------------------------------------------------- */
+.win {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(24, 22, 18, 0.72);
+  backdrop-filter: blur(3px);
+  z-index: 10;
+}
+
+.win[hidden] {
+  display: none;
+}
+
+.win-card {
+  width: min(420px, 86vw);
+  background: var(--panel);
+  color: var(--ink);
+  border: 1px solid var(--panel-edge);
+  border-radius: 16px;
+  padding: 28px;
+  text-align: center;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
+}
+
+.win-title {
+  font-size: 22px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+}
+
+.win-sub {
+  margin-top: 6px;
+  font-size: 13px;
+  color: var(--ink-muted);
+}
+
+.win-meta {
+  display: flex;
+  justify-content: center;
+  gap: 32px;
+  margin: 20px 0 24px;
+  font-variant-numeric: tabular-nums;
+  font-size: 15px;
+  font-weight: 600;
+}
+
+@media (max-width: 720px) {
+  .hud {
+    gap: 12px;
+    padding: 0 12px;
+  }
+  .sub {
+    display: none;
+  }
+  .hint {
+    display: none;
+  }
+}
